@@ -63,6 +63,24 @@ namespace Data.Context
                 .HasForeignKey(dse => dse.SegmentId)
                 .IsRequired(false);
 
+            modelBuilder.Entity<SummaryPRSegmentEffort>()
+                .Property<long>("SummarySegmentId");
+            modelBuilder.Entity<SummaryPRSegmentEffort>()
+                .HasKey("SummarySegmentId");
+            modelBuilder.Entity<SummarySegment>()
+                .HasOne(x => x.AthletePrEffort)
+                .WithOne()
+                .HasForeignKey<SummaryPRSegmentEffort>("SummarySegmentId");
+
+            modelBuilder.Entity<SummarySegmentEffort>()
+                .Property<long>("SummarySegmentId");
+            modelBuilder.Entity<SummarySegmentEffort>()
+                .HasKey("SummarySegmentId");
+            modelBuilder.Entity<SummarySegment>()
+                .HasOne(x => x.AthleteSegmentStats)
+                .WithOne()
+                .HasForeignKey<SummarySegmentEffort>("SummarySegmentId");
+
             modelBuilder.Entity<StreamSet>().HasKey(s => s.StreamSetId);
             modelBuilder.Entity<StreamSet>()
                 .Property(s => s.StreamSetId)

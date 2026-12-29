@@ -756,6 +756,59 @@ namespace Data.Migrations
                     b.ToTable("Segments");
                 });
 
+            modelBuilder.Entity("Data.Models.Strava.SummaryPRSegmentEffort", b =>
+                {
+                    b.Property<int?>("EffortCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("PrActivityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("PrDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("PrElapsedTime")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("SummarySegmentId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("SummarySegmentId");
+
+                    b.ToTable("SummaryPRSegmentEffort");
+                });
+
+            modelBuilder.Entity("Data.Models.Strava.SummarySegmentEffort", b =>
+                {
+                    b.Property<long?>("ActivityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<float?>("Distance")
+                        .HasColumnType("REAL");
+
+                    b.Property<int?>("ElapsedTime")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("Id")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("IsKom")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("StartDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("StartDateLocal")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("SummarySegmentId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("SummarySegmentId");
+
+                    b.ToTable("SummarySegmentEffort");
+                });
+
             modelBuilder.Entity("Data.Models.Strava.TemperatureStream", b =>
                 {
                     b.Property<int>("TemperatureStreamId")
@@ -920,6 +973,20 @@ namespace Data.Migrations
                     b.Navigation("Segment");
                 });
 
+            modelBuilder.Entity("Data.Models.Strava.SummaryPRSegmentEffort", b =>
+                {
+                    b.HasOne("Data.Models.Strava.SummarySegment", null)
+                        .WithOne("AthletePrEffort")
+                        .HasForeignKey("Data.Models.Strava.SummaryPRSegmentEffort", "SummarySegmentId");
+                });
+
+            modelBuilder.Entity("Data.Models.Strava.SummarySegmentEffort", b =>
+                {
+                    b.HasOne("Data.Models.Strava.SummarySegment", null)
+                        .WithOne("AthleteSegmentStats")
+                        .HasForeignKey("Data.Models.Strava.SummarySegmentEffort", "SummarySegmentId");
+                });
+
             modelBuilder.Entity("Data.Models.Strava.DistanceStream", b =>
                 {
                     b.HasOne("Data.Models.Strava.StreamSet", null)
@@ -1053,6 +1120,13 @@ namespace Data.Migrations
                 {
                     b.Navigation("Activity")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Data.Models.Strava.SummarySegment", b =>
+                {
+                    b.Navigation("AthletePrEffort");
+
+                    b.Navigation("AthleteSegmentStats");
                 });
 
             modelBuilder.Entity("Data.Models.Strava.StreamSet", b =>
