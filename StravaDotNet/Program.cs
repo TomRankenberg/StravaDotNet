@@ -47,18 +47,31 @@ builder.Services.AddScoped<IAltitudeStreamRepo, AltitudeStreamRepo>();
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
+// Configure HttpClientHandler to skip certificate validation in development
+// This is needed for self-signed certificates when using docker-compose
+var httpClientHandler = new HttpClientHandler();
+if (builder.Environment.IsDevelopment())
+{
+    httpClientHandler.ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true;
+}
+
 builder.Services.AddHttpClient<DetailedActivityService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration.GetSection("AppSettings")["BaseAddress"]);
-});
+})
+.ConfigurePrimaryHttpMessageHandler(() => httpClientHandler);
+
 builder.Services.AddHttpClient<SegmentEffortService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration.GetSection("AppSettings")["BaseAddress"]);
-});
+})
+.ConfigurePrimaryHttpMessageHandler(() => httpClientHandler);
+
 builder.Services.AddHttpClient<StatsService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration.GetSection("AppSettings")["BaseAddress"]);
-});
+})
+.ConfigurePrimaryHttpMessageHandler(() => httpClientHandler);
 builder.Services.AddScoped<HeatmapService>();
 builder.Services.AddScoped<DataRetrievalService>();
 builder.Services.AddScoped<PlottingHelperService>();

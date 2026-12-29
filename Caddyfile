@@ -1,0 +1,17 @@
+# Caddy configuration for StravaDotNet
+# This reverse proxy handles HTTPS with automatic certificate management
+
+https://localhost:7444 {
+	# Route traffic to the StravaDotNet app running in the container
+	reverse_proxy strava-app:8080
+
+	# Automatically issue and renew certificates
+	# For development, Caddy uses self-signed certs
+	# For production with real domains, it would use Let's Encrypt
+	tls internal
+}
+
+# Optional: HTTP redirect to HTTPS
+http://localhost:7444 {
+	redir https://localhost:7444{uri}
+}

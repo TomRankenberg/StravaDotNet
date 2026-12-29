@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  caddy:
+    image: caddy:latest
+    container_name: strava-caddy
+    ports:
+      - "7444:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - strava-network
+    depends_on:
+      - strava-app
+
+  strava-app:
+    build:
+      context: .
+      dockerfile: StravaDotNet/Dockerfile
+    container_name: strava-app
+    ports:
+      - "7080:8080"
+      - "7081:8081"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080;https://+:8081
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/app/certificate.pfx
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=${CERT_PASSWORD}
+    networks:
+      - strava-network
+    volumes:
+      - ${USERPROFILE}\AppData\Roaming\Microsoft\UserSecrets:/app/secrets:ro
+    env_file:
+      - .env
+
+networks:
+  strava-network:
+    driver: bridge
+
+volumes:
+  caddy-data:
+  caddy-config:
