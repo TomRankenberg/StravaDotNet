@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Contracts.Interfaces;
 
 namespace Data.Models.Strava
@@ -20,7 +20,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The number of data points in this stream</value>
         [DataMember(Name = "original_size", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "original_size")]
+        [JsonPropertyName("original_size")]
         public int? OriginalSize { get; set; }
 
         /// <summary>
@@ -28,7 +28,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The level of detail (sampling) in which this stream was returned</value>
         [DataMember(Name = "resolution", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "resolution")]
+        [JsonPropertyName("resolution")]
         public string Resolution { get; set; }
 
         /// <summary>
@@ -36,7 +36,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The base series used in the case the stream was downsampled</value>
         [DataMember(Name = "series_type", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "series_type")]
+        [JsonPropertyName("series_type")]
         public string SeriesType { get; set; }
 
 
@@ -61,7 +61,7 @@ namespace Data.Models.Strava
         /// <returns>JSON string presentation of the object</returns>
         public string ToJson()
         {
-            return JsonConvert.SerializeObject(this, Formatting.Indented);
+            return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
         }
 
     }

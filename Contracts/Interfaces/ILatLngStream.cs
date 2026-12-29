@@ -2,7 +2,7 @@
 {
     public interface ILatLngStream
     {
-        string Data { get; set; }
+        List<List<float?>> Data { get; set; }
         int? LatLngStreamId { get; set; }
         int? OriginalSize { get; set; }
         string Resolution { get; set; }

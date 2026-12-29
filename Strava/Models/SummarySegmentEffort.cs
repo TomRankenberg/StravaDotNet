@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,7 +17,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The unique identifier of this effort</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public long? Id { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The effort's elapsed time</value>
     [DataMember(Name="elapsed_time", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "elapsed_time")]
+    [JsonPropertyName("elapsed_time")]
     public int? ElapsedTime { get; set; }
 
     /// <summary>
@@ -33,7 +33,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The time at which the effort was started.</value>
     [DataMember(Name="start_date", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_date")]
+    [JsonPropertyName("start_date")]
     public DateTime? StartDate { get; set; }
 
     /// <summary>
@@ -41,7 +41,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The time at which the effort was started in the local timezone.</value>
     [DataMember(Name="start_date_local", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_date_local")]
+    [JsonPropertyName("start_date_local")]
     public DateTime? StartDateLocal { get; set; }
 
     /// <summary>
@@ -49,7 +49,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The effort's distance in meters</value>
     [DataMember(Name="distance", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "distance")]
+    [JsonPropertyName("distance")]
     public float? Distance { get; set; }
 
     /// <summary>
@@ -57,7 +57,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>Whether this effort is the current best on the leaderboard</value>
     [DataMember(Name="is_kom", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "is_kom")]
+    [JsonPropertyName("is_kom")]
     public bool? IsKom { get; set; }
 
 
@@ -83,7 +83,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

@@ -1,6 +1,6 @@
 using System.Text;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Contracts.Interfaces;
 
 namespace Data.Models.Strava
@@ -31,7 +31,7 @@ namespace Data.Models.Strava
         /// <returns>JSON string presentation of the object</returns>
         public new string ToJson()
         {
-            return JsonConvert.SerializeObject(this, Formatting.Indented);
+            return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
         }
 
     }

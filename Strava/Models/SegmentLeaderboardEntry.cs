@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,7 +17,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The public name of the athlete</value>
     [DataMember(Name="athlete_name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "athlete_name")]
+    [JsonPropertyName("athlete_name")]
     public string AthleteName { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The elapsed of the segment effort associated with this entry</value>
     [DataMember(Name="elapsed_time", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "elapsed_time")]
+    [JsonPropertyName("elapsed_time")]
     public int? ElapsedTime { get; set; }
 
     /// <summary>
@@ -33,7 +33,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The moving of the segment effort associated with this entry</value>
     [DataMember(Name="moving_time", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "moving_time")]
+    [JsonPropertyName("moving_time")]
     public int? MovingTime { get; set; }
 
     /// <summary>
@@ -41,7 +41,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The time at which the effort was started.</value>
     [DataMember(Name="start_date", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_date")]
+    [JsonPropertyName("start_date")]
     public DateTime? StartDate { get; set; }
 
     /// <summary>
@@ -49,7 +49,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The time at which the effort was started in the local timezone.</value>
     [DataMember(Name="start_date_local", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_date_local")]
+    [JsonPropertyName("start_date_local")]
     public DateTime? StartDateLocal { get; set; }
 
     /// <summary>
@@ -57,7 +57,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The rank of this entry in the leaderboard</value>
     [DataMember(Name="rank", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "rank")]
+    [JsonPropertyName("rank")]
     public int? Rank { get; set; }
 
 
@@ -83,7 +83,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

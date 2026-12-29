@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,7 +17,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The set of specific errors associated with this fault, if any.</value>
     [DataMember(Name="errors", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "errors")]
+    [JsonPropertyName("errors")]
     public List<Error> Errors { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The message of the fault.</value>
     [DataMember(Name="message", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "message")]
+    [JsonPropertyName("message")]
     public string Message { get; set; }
 
 
@@ -47,7 +47,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

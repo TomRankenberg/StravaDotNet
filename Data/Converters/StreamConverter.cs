@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using System.Globalization;
+using System.Text.Json;
 
 namespace Data.Converters
 {
@@ -73,6 +74,14 @@ namespace Data.Converters
 
             return floatValues;
         }
+    }
+
+    public class LatLngStreamConverter : ValueConverter<List<List<float?>>, string>
+    {
+        public LatLngStreamConverter() : base(
+            data => JsonSerializer.Serialize(data),
+            json => JsonSerializer.Deserialize<List<List<float?>>>(json) ?? new List<List<float?>>())
+        { }
     }
 
     public class BoolListConverter : ValueConverter<List<bool?>, string>

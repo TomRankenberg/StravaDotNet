@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -16,28 +16,28 @@ namespace Strava.NET.Model {
     /// Gets or Sets Id
     /// </summary>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public long? Id { get; set; }
 
     /// <summary>
     /// Gets or Sets Source
     /// </summary>
     [DataMember(Name="source", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "source")]
+    [JsonPropertyName("source")]
     public int? Source { get; set; }
 
     /// <summary>
     /// Gets or Sets UniqueId
     /// </summary>
     [DataMember(Name="unique_id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "unique_id")]
+    [JsonPropertyName("unique_id")]
     public string UniqueId { get; set; }
 
     /// <summary>
     /// Gets or Sets Urls
     /// </summary>
     [DataMember(Name="urls", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "urls")]
+    [JsonPropertyName("urls")]
     public Dictionary<string, string> Urls { get; set; }
 
 
@@ -61,7 +61,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

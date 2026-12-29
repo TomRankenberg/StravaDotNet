@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -18,7 +18,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The unique identifier of this segment</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public long? Id { get; set; }
 
     /// <summary>
@@ -26,7 +26,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The name of this segment</value>
     [DataMember(Name="name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "name")]
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
     /// <summary>
@@ -34,7 +34,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The category of the climb</value>
     [DataMember(Name="climb_category", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "climb_category")]
+    [JsonPropertyName("climb_category")]
     public int? ClimbCategory { get; set; }
 
     /// <summary>
@@ -42,7 +42,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The description for the category of the climb</value>
     [DataMember(Name="climb_category_desc", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "climb_category_desc")]
+    [JsonPropertyName("climb_category_desc")]
     public string ClimbCategoryDesc { get; set; }
 
     /// <summary>
@@ -50,21 +50,21 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segment's average grade, in percents</value>
     [DataMember(Name="avg_grade", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "avg_grade")]
+    [JsonPropertyName("avg_grade")]
     public float? AvgGrade { get; set; }
 
     /// <summary>
     /// Gets or Sets StartLatlng
     /// </summary>
     [DataMember(Name="start_latlng", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_latlng")]
+    [JsonPropertyName("start_latlng")]
     public LatLng StartLatlng { get; set; }
 
     /// <summary>
     /// Gets or Sets EndLatlng
     /// </summary>
     [DataMember(Name="end_latlng", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "end_latlng")]
+    [JsonPropertyName("end_latlng")]
     public LatLng EndLatlng { get; set; }
 
     /// <summary>
@@ -72,7 +72,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segments's evelation difference, in meters</value>
     [DataMember(Name="elev_difference", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "elev_difference")]
+    [JsonPropertyName("elev_difference")]
     public float? ElevDifference { get; set; }
 
     /// <summary>
@@ -80,7 +80,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segment's distance, in meters</value>
     [DataMember(Name="distance", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "distance")]
+    [JsonPropertyName("distance")]
     public float? Distance { get; set; }
 
     /// <summary>
@@ -88,7 +88,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The polyline of the segment</value>
     [DataMember(Name="points", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "points")]
+    [JsonPropertyName("points")]
     public string Points { get; set; }
 
 
@@ -118,7 +118,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

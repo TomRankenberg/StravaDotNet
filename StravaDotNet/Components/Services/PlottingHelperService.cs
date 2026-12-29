@@ -1,7 +1,7 @@
 using System.Globalization;
+using System.Text.Json;
 using Data.Models.Strava;
 using DataManagement.Models;
-using Newtonsoft.Json;
 using StravaDotNet.ViewModels;
 
 namespace StravaDotNet.Components.Services
@@ -21,7 +21,7 @@ namespace StravaDotNet.Components.Services
                 date = dateSelector(item)
             }).ToList();
 
-            return JsonConvert.SerializeObject(data);
+            return JsonSerializer.Serialize(data);
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace StravaDotNet.Components.Services
                 datasets
             };
 
-            return JsonConvert.SerializeObject(chartData);
+            return JsonSerializer.Serialize(chartData);
         }
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace StravaDotNet.Components.Services
                 datasets
             };
 
-            return JsonConvert.SerializeObject(chartData);
+            return JsonSerializer.Serialize(chartData);
         }
 
         public List<object> GetMonthlyScatterChartData(List<DetailedSegmentEffort> efforts)
@@ -216,7 +216,7 @@ namespace StravaDotNet.Components.Services
                 datasets
             };
 
-            return JsonConvert.SerializeObject(chartData);
+            return JsonSerializer.Serialize(chartData);
         }
 
         public string PrepareCumulativeTimeData(List<ActivityVm> activities)
@@ -261,7 +261,7 @@ namespace StravaDotNet.Components.Services
                 datasets
             };
 
-            return JsonConvert.SerializeObject(chartData);
+            return JsonSerializer.Serialize(chartData);
         }
     }
 }

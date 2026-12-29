@@ -1,6 +1,6 @@
 using System.Text;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Contracts.Interfaces;
 
 namespace Data.Models.Strava
@@ -12,13 +12,15 @@ namespace Data.Models.Strava
     [DataContract]
     public class Split : ISplit
     {
+        [JsonIgnore]
         public virtual IDetailedActivity DetailedActivity { get; set; }
+
         /// <summary>
         /// The average speed of this split, in meters per second
         /// </summary>
         /// <value>The average speed of this split, in meters per second</value>
         [DataMember(Name = "average_speed", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "average_speed")]
+        [JsonPropertyName("average_speed")]
         public float? AverageSpeed { get; set; }
 
         /// <summary>
@@ -26,7 +28,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The distance of this split, in meters</value>
         [DataMember(Name = "distance", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "distance")]
+        [JsonPropertyName("distance")]
         public float? Distance { get; set; }
 
         /// <summary>
@@ -34,7 +36,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The elapsed time of this split, in seconds</value>
         [DataMember(Name = "elapsed_time", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "elapsed_time")]
+        [JsonPropertyName("elapsed_time")]
         public int? ElapsedTime { get; set; }
 
         /// <summary>
@@ -42,7 +44,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The elevation difference of this split, in meters</value>
         [DataMember(Name = "elevation_difference", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "elevation_difference")]
+        [JsonPropertyName("elevation_difference")]
         public float? ElevationDifference { get; set; }
 
         /// <summary>
@@ -50,7 +52,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The pacing zone of this split</value>
         [DataMember(Name = "pace_zone", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "pace_zone")]
+        [JsonPropertyName("pace_zone")]
         public int? PaceZone { get; set; }
 
         /// <summary>
@@ -58,7 +60,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The moving time of this split, in seconds</value>
         [DataMember(Name = "moving_time", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "moving_time")]
+        [JsonPropertyName("moving_time")]
         public int? MovingTime { get; set; }
 
         /// <summary>
@@ -66,7 +68,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>N/A</value>
         [DataMember(Name = "split", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "split")]
+        [JsonPropertyName("split")]
         public int? _Split { get; set; }
 
 
@@ -95,7 +97,7 @@ namespace Data.Models.Strava
         /// <returns>JSON string presentation of the object</returns>
         public string ToJson()
         {
-            return JsonConvert.SerializeObject(this, Formatting.Indented);
+            return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
         }
 
     }

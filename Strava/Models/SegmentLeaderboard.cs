@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,7 +17,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The total number of entries for this leaderboard</value>
     [DataMember(Name="entry_count", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "entry_count")]
+    [JsonPropertyName("entry_count")]
     public int? EntryCount { get; set; }
 
     /// <summary>
@@ -25,21 +25,21 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>Deprecated, use entry_count</value>
     [DataMember(Name="effort_count", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "effort_count")]
+    [JsonPropertyName("effort_count")]
     public int? EffortCount { get; set; }
 
     /// <summary>
     /// Gets or Sets KomType
     /// </summary>
     [DataMember(Name="kom_type", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "kom_type")]
+    [JsonPropertyName("kom_type")]
     public string KomType { get; set; }
 
     /// <summary>
     /// Gets or Sets Entries
     /// </summary>
     [DataMember(Name="entries", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "entries")]
+    [JsonPropertyName("entries")]
     public List<SegmentLeaderboardEntry> Entries { get; set; }
 
 
@@ -63,7 +63,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

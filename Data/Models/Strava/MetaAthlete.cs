@@ -1,6 +1,6 @@
 using System.Text;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Contracts.Interfaces;
 
 namespace Data.Models.Strava
@@ -17,8 +17,15 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The unique identifier of the athlete</value>
         [DataMember(Name = "id", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "id")]
-        public int Id { get; set; }
+        [JsonPropertyName("id")]
+        public long Id { get; set; }
+
+        [DataMember(Name = "id_str", EmitDefaultValue = false)]
+        [JsonPropertyName("id_str")]
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public string? IdStr { get; set; }
+
+        [JsonIgnore]
         public ICollection<DetailedActivity> Activities { get; set; }
 
 
@@ -41,7 +48,7 @@ namespace Data.Models.Strava
         /// <returns>JSON string presentation of the object</returns>
         public string ToJson()
         {
-            return JsonConvert.SerializeObject(this, Formatting.Indented);
+            return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
         }
 
     }

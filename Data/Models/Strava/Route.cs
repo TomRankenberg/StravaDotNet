@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -17,7 +17,7 @@ namespace Data.Models.Strava
     /// Gets or Sets Athlete
     /// </summary>
     [DataMember(Name="athlete", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "athlete")]
+    [JsonPropertyName("athlete")]
     public SummaryAthlete Athlete { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The description of the route</value>
     [DataMember(Name="description", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "description")]
+    [JsonPropertyName("description")]
     public string Description { get; set; }
 
     /// <summary>
@@ -33,7 +33,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The route's distance, in meters</value>
     [DataMember(Name="distance", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "distance")]
+    [JsonPropertyName("distance")]
     public float? Distance { get; set; }
 
     /// <summary>
@@ -41,7 +41,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The route's elevation gain.</value>
     [DataMember(Name="elevation_gain", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "elevation_gain")]
+    [JsonPropertyName("elevation_gain")]
     public float? ElevationGain { get; set; }
 
     /// <summary>
@@ -49,14 +49,18 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The unique identifier of this route</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
-    public int? Id { get; set; }
+    [JsonPropertyName("id")]
+    public long? Id { get; set; }
+
+    [DataMember(Name = "id_str", EmitDefaultValue = false)]
+    [JsonPropertyName("id_str")]
+    public string? IdStr { get; set; }
 
     /// <summary>
     /// Gets or Sets Map
     /// </summary>
     [DataMember(Name="map", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "map")]
+    [JsonPropertyName("map")]
     public PolylineMap Map { get; set; }
 
     /// <summary>
@@ -64,7 +68,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The name of this route</value>
     [DataMember(Name="name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "name")]
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
     /// <summary>
@@ -72,7 +76,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>Whether this route is private</value>
     [DataMember(Name="private", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "private")]
+    [JsonPropertyName("private")]
     public bool? _Private { get; set; }
 
     /// <summary>
@@ -80,22 +84,34 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>Whether this route is starred by the logged-in athlete</value>
     [DataMember(Name="starred", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "starred")]
+    [JsonPropertyName("starred")]
     public bool? Starred { get; set; }
 
     /// <summary>
     /// Gets or Sets Timestamp
     /// </summary>
     [DataMember(Name="timestamp", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "timestamp")]
+    [JsonPropertyName("timestamp")]
     public int? Timestamp { get; set; }
+
+    [DataMember(Name = "created_at", EmitDefaultValue = false)]
+    [JsonPropertyName("created_at")]
+    public DateTime? CreatedAt { get; set; }
+
+    [DataMember(Name = "updated_at", EmitDefaultValue = false)]
+    [JsonPropertyName("updated_at")]
+    public DateTime? UpdatedAt { get; set; }
+
+    [DataMember(Name = "estimated_moving_time", EmitDefaultValue = false)]
+    [JsonPropertyName("estimated_moving_time")]
+    public int? EstimatedMovingTime { get; set; }
 
     /// <summary>
     /// This route's type (1 for ride, 2 for runs)
     /// </summary>
     /// <value>This route's type (1 for ride, 2 for runs)</value>
     [DataMember(Name="type", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "type")]
+    [JsonPropertyName("type")]
     public int? Type { get; set; }
 
     /// <summary>
@@ -103,7 +119,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>This route's sub-type (1 for road, 2 for mountain bike, 3 for cross, 4 for trail, 5 for mixed)</value>
     [DataMember(Name="sub_type", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "sub_type")]
+    [JsonPropertyName("sub_type")]
     public int? SubType { get; set; }
 
     /// <summary>
@@ -111,16 +127,12 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segments traversed by this route</value>
     [DataMember(Name="segments", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "segments")]
+    [JsonPropertyName("segments")]
     public List<SummarySegment> Segments { get; set; }
 
-    /// <summary>
-    /// The directions of this route
-    /// </summary>
-    /// <value>The directions of this route</value>
-    [DataMember(Name="directions", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "directions")]
-    public List<RouteDirection> Directions { get; set; }
+    [DataMember(Name = "waypoints", EmitDefaultValue = false)]
+    [JsonPropertyName("waypoints")]
+    public List<Waypoint>? Waypoints { get; set; }
 
 
     /// <summary>
@@ -143,7 +155,7 @@ namespace Data.Models.Strava
       sb.Append("  Type: ").Append(Type).Append("\n");
       sb.Append("  SubType: ").Append(SubType).Append("\n");
       sb.Append("  Segments: ").Append(Segments).Append("\n");
-      sb.Append("  Directions: ").Append(Directions).Append("\n");
+      sb.Append("  Waypoints: ").Append(Waypoints).Append("\n");
       sb.Append("}\n");
       return sb.ToString();
     }
@@ -153,7 +165,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

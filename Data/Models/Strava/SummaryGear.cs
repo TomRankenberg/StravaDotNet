@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -18,7 +18,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The gear's unique identifier.</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public string Id { get; set; }
 
     /// <summary>
@@ -26,7 +26,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>Resource state, indicates level of detail. Possible values: 2 -> \"summary\", 3 -> \"detail\"</value>
     [DataMember(Name="resource_state", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "resource_state")]
+    [JsonPropertyName("resource_state")]
     public int? ResourceState { get; set; }
 
     /// <summary>
@@ -34,7 +34,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>Whether this gear's is the owner's default one.</value>
     [DataMember(Name="primary", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "primary")]
+    [JsonPropertyName("primary")]
     public bool? Primary { get; set; }
 
     /// <summary>
@@ -42,7 +42,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The gear's name.</value>
     [DataMember(Name="name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "name")]
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
     /// <summary>
@@ -50,10 +50,11 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The distance logged with this gear.</value>
     [DataMember(Name="distance", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "distance")]
+    [JsonPropertyName("distance")]
     public float? Distance { get; set; }
 
-   public ICollection<DetailedActivity> Activities { get; set; }
+    [JsonIgnore]
+    public ICollection<DetailedActivity> Activities { get; set; }
 
 
 
@@ -78,7 +79,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

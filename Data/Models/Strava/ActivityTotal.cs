@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -19,7 +19,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The number of activities considered in this total.</value>
         [DataMember(Name = "count", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "count")]
+        [JsonPropertyName("count")]
         public int? Count { get; set; }
 
         /// <summary>
@@ -27,7 +27,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The total distance covered by the considered activities.</value>
         [DataMember(Name = "distance", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "distance")]
+        [JsonPropertyName("distance")]
         public float? Distance { get; set; }
 
         /// <summary>
@@ -35,7 +35,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The total moving time of the considered activities.</value>
         [DataMember(Name = "moving_time", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "moving_time")]
+        [JsonPropertyName("moving_time")]
         public int? MovingTime { get; set; }
 
         /// <summary>
@@ -43,7 +43,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The total elapsed time of the considered activities.</value>
         [DataMember(Name = "elapsed_time", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "elapsed_time")]
+        [JsonPropertyName("elapsed_time")]
         public int? ElapsedTime { get; set; }
 
         /// <summary>
@@ -51,7 +51,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The total elevation gain of the considered activities.</value>
         [DataMember(Name = "elevation_gain", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "elevation_gain")]
+        [JsonPropertyName("elevation_gain")]
         public float? ElevationGain { get; set; }
 
         /// <summary>
@@ -59,7 +59,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The total number of achievements of the considered activities.</value>
         [DataMember(Name = "achievement_count", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "achievement_count")]
+        [JsonPropertyName("achievement_count")]
         public int? AchievementCount { get; set; }
 
 
@@ -87,7 +87,7 @@ namespace Data.Models.Strava
         /// <returns>JSON string presentation of the object</returns>
         public string ToJson()
         {
-            return JsonConvert.SerializeObject(this, Formatting.Indented);
+            return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
         }
 
     }

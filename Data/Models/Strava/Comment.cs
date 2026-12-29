@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -18,7 +18,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The unique identifier of this comment</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public long? Id { get; set; }
 
     /// <summary>
@@ -26,7 +26,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The identifier of the activity this comment is related to</value>
     [DataMember(Name="activity_id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "activity_id")]
+    [JsonPropertyName("activity_id")]
     public long? ActivityId { get; set; }
 
     /// <summary>
@@ -34,14 +34,14 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The content of the comment</value>
     [DataMember(Name="text", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "text")]
+    [JsonPropertyName("text")]
     public string Text { get; set; }
 
     /// <summary>
     /// Gets or Sets Athlete
     /// </summary>
     [DataMember(Name="athlete", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "athlete")]
+    [JsonPropertyName("athlete")]
     public SummaryAthlete Athlete { get; set; }
 
     /// <summary>
@@ -49,7 +49,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The time at which this comment was created.</value>
     [DataMember(Name="created_at", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "created_at")]
+    [JsonPropertyName("created_at")]
     public DateTime? CreatedAt { get; set; }
 
 
@@ -74,7 +74,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

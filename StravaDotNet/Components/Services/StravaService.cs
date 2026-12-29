@@ -1,6 +1,6 @@
 ﻿using Contracts.Interfaces;
 using Data.Models.Strava;
-using Newtonsoft.Json;
+using System.Text.Json;
 
 namespace StravaDotNet.Components.Services
 {
@@ -25,7 +25,7 @@ namespace StravaDotNet.Components.Services
             {
                 string data = response.Content.ReadAsStringAsync().Result;
 
-                activities = JsonConvert.DeserializeObject<List<DetailedActivity>>(data);
+                activities = JsonSerializer.Deserialize<List<DetailedActivity>>(data);
 
                 while (activities != null && activities.Count == 50)
                 {
@@ -34,7 +34,7 @@ namespace StravaDotNet.Components.Services
                     url = path + tokenString + activitiesToGet + numberOfPages;
                     response = await new HttpClient().GetAsync(url);
                     data = response.Content.ReadAsStringAsync().Result;
-                    List<DetailedActivity>? extraActivities = JsonConvert.DeserializeObject<List<DetailedActivity>>(data);
+                    List<DetailedActivity>? extraActivities = JsonSerializer.Deserialize<List<DetailedActivity>>(data);
                     if (extraActivities == null)
                     {
                         break;
@@ -45,7 +45,7 @@ namespace StravaDotNet.Components.Services
                     }
                 }
             }
-            string activitiesJson = JsonConvert.SerializeObject(activities);
+            string activitiesJson = JsonSerializer.Serialize(activities);
             return activitiesJson;
         }
 
@@ -98,7 +98,7 @@ namespace StravaDotNet.Components.Services
             if (response.StatusCode == System.Net.HttpStatusCode.OK)
             {
                 string data = response.Content.ReadAsStringAsync().Result;
-                StreamSet? activity = JsonConvert.DeserializeObject<StreamSet>(data);
+                StreamSet? activity = JsonSerializer.Deserialize<StreamSet>(data);
                 return activity;
             }
             else
@@ -111,7 +111,7 @@ namespace StravaDotNet.Components.Services
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
                         data = response.Content.ReadAsStringAsync().Result;
-                        StreamSet? activity = JsonConvert.DeserializeObject<StreamSet>(data);
+                        StreamSet? activity = JsonSerializer.Deserialize<StreamSet>(data);
                         return activity;
                     }
                 }

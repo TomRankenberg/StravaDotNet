@@ -28,7 +28,7 @@ namespace Data.Repos
             }
         }
 
-        public IDetailedActivity GetActivityById(int id)
+        public IDetailedActivity GetActivityById(long id)
         {
             return context.Activities.FirstOrDefault(x => x.Id == id);
         }

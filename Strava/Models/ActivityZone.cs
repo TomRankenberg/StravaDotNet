@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -16,49 +16,49 @@ namespace Strava.NET.Model {
     /// Gets or Sets Score
     /// </summary>
     [DataMember(Name="score", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "score")]
+    [JsonPropertyName("score")]
     public int? Score { get; set; }
 
     /// <summary>
     /// Gets or Sets DistributionBuckets
     /// </summary>
     [DataMember(Name="distribution_buckets", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "distribution_buckets")]
+    [JsonPropertyName("distribution_buckets")]
     public TimedZoneDistribution DistributionBuckets { get; set; }
 
     /// <summary>
     /// Gets or Sets Type
     /// </summary>
     [DataMember(Name="type", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "type")]
+    [JsonPropertyName("type")]
     public string Type { get; set; }
 
     /// <summary>
     /// Gets or Sets SensorBased
     /// </summary>
     [DataMember(Name="sensor_based", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "sensor_based")]
+    [JsonPropertyName("sensor_based")]
     public bool? SensorBased { get; set; }
 
     /// <summary>
     /// Gets or Sets Points
     /// </summary>
     [DataMember(Name="points", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "points")]
+    [JsonPropertyName("points")]
     public int? Points { get; set; }
 
     /// <summary>
     /// Gets or Sets CustomZones
     /// </summary>
     [DataMember(Name="custom_zones", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "custom_zones")]
+    [JsonPropertyName("custom_zones")]
     public bool? CustomZones { get; set; }
 
     /// <summary>
     /// Gets or Sets Max
     /// </summary>
     [DataMember(Name="max", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "max")]
+    [JsonPropertyName("max")]
     public int? Max { get; set; }
 
 
@@ -85,7 +85,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }
