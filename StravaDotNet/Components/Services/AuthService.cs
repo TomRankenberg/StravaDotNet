@@ -1,6 +1,6 @@
 ﻿using Contracts.Interfaces;
 using Data.Models;
-using Newtonsoft.Json;
+using System.Text.Json;
 
 namespace StravaDotNet.Components.Services
 {
@@ -29,7 +29,7 @@ namespace StravaDotNet.Components.Services
 
             var response = await client.PostAsync("https://www.strava.com/oauth/token", tokenRequest);
             var content = await response.Content.ReadAsStringAsync();
-            AccessToken? token = JsonConvert.DeserializeObject<AccessToken>(content);
+            AccessToken? token = JsonSerializer.Deserialize<AccessToken>(content);
 
             return token;
         }

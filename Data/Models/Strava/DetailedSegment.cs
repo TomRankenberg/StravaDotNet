@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -18,7 +18,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The unique identifier of this segment</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public long? Id { get; set; }
 
     /// <summary>
@@ -26,14 +26,14 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The name of this segment</value>
     [DataMember(Name="name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "name")]
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
     /// <summary>
     /// Gets or Sets ActivityType
     /// </summary>
     [DataMember(Name="activity_type", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "activity_type")]
+    [JsonPropertyName("activity_type")]
     public string ActivityType { get; set; }
 
     /// <summary>
@@ -41,7 +41,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segment's distance, in meters</value>
     [DataMember(Name="distance", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "distance")]
+    [JsonPropertyName("distance")]
     public float? Distance { get; set; }
 
     /// <summary>
@@ -49,7 +49,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segment's average grade, in percents</value>
     [DataMember(Name="average_grade", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "average_grade")]
+    [JsonPropertyName("average_grade")]
     public float? AverageGrade { get; set; }
 
     /// <summary>
@@ -57,7 +57,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segments's maximum grade, in percents</value>
     [DataMember(Name="maximum_grade", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "maximum_grade")]
+    [JsonPropertyName("maximum_grade")]
     public float? MaximumGrade { get; set; }
 
     /// <summary>
@@ -65,7 +65,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segments's highest elevation, in meters</value>
     [DataMember(Name="elevation_high", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "elevation_high")]
+    [JsonPropertyName("elevation_high")]
     public float? ElevationHigh { get; set; }
 
     /// <summary>
@@ -73,21 +73,21 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segments's lowest elevation, in meters</value>
     [DataMember(Name="elevation_low", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "elevation_low")]
+    [JsonPropertyName("elevation_low")]
     public float? ElevationLow { get; set; }
 
     /// <summary>
     /// Gets or Sets StartLatlng
     /// </summary>
     [DataMember(Name="start_latlng", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_latlng")]
+    [JsonPropertyName("start_latlng")]
     public LatLng StartLatlng { get; set; }
 
     /// <summary>
     /// Gets or Sets EndLatlng
     /// </summary>
     [DataMember(Name="end_latlng", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "end_latlng")]
+    [JsonPropertyName("end_latlng")]
     public LatLng EndLatlng { get; set; }
 
     /// <summary>
@@ -95,7 +95,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The category of the climb</value>
     [DataMember(Name="climb_category", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "climb_category")]
+    [JsonPropertyName("climb_category")]
     public int? ClimbCategory { get; set; }
 
     /// <summary>
@@ -103,7 +103,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segments's city.</value>
     [DataMember(Name="city", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "city")]
+    [JsonPropertyName("city")]
     public string City { get; set; }
 
     /// <summary>
@@ -111,7 +111,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segments's state or geographical region.</value>
     [DataMember(Name="state", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "state")]
+    [JsonPropertyName("state")]
     public string State { get; set; }
 
     /// <summary>
@@ -119,7 +119,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segment's country.</value>
     [DataMember(Name="country", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "country")]
+    [JsonPropertyName("country")]
     public string Country { get; set; }
 
     /// <summary>
@@ -127,22 +127,26 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>Whether this segment is private.</value>
     [DataMember(Name="private", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "private")]
+    [JsonPropertyName("private")]
     public bool? _Private { get; set; }
 
     /// <summary>
     /// Gets or Sets AthletePrEffort
     /// </summary>
     [DataMember(Name="athlete_pr_effort", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "athlete_pr_effort")]
-    public SummarySegmentEffort AthletePrEffort { get; set; }
+    [JsonPropertyName("athlete_pr_effort")]
+    public SummaryPRSegmentEffort? AthletePrEffort { get; set; }
+
+    [DataMember(Name = "athlete_segment_stats", EmitDefaultValue = false)]
+    [JsonPropertyName("athlete_segment_stats")]
+    public SummarySegmentEffort? AthleteSegmentStats { get; set; }
 
     /// <summary>
     /// The time at which the segment was created.
     /// </summary>
     /// <value>The time at which the segment was created.</value>
     [DataMember(Name="created_at", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "created_at")]
+    [JsonPropertyName("created_at")]
     public DateTime? CreatedAt { get; set; }
 
     /// <summary>
@@ -150,7 +154,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The time at which the segment was last updated.</value>
     [DataMember(Name="updated_at", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "updated_at")]
+    [JsonPropertyName("updated_at")]
     public DateTime? UpdatedAt { get; set; }
 
     /// <summary>
@@ -158,14 +162,14 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The segment's total elevation gain.</value>
     [DataMember(Name="total_elevation_gain", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "total_elevation_gain")]
+    [JsonPropertyName("total_elevation_gain")]
     public float? TotalElevationGain { get; set; }
 
     /// <summary>
     /// Gets or Sets Map
     /// </summary>
     [DataMember(Name="map", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "map")]
+    [JsonPropertyName("map")]
     public PolylineMap Map { get; set; }
 
     /// <summary>
@@ -173,7 +177,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The total number of efforts for this segment</value>
     [DataMember(Name="effort_count", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "effort_count")]
+    [JsonPropertyName("effort_count")]
     public int? EffortCount { get; set; }
 
     /// <summary>
@@ -181,7 +185,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The number of unique athletes who have an effort for this segment</value>
     [DataMember(Name="athlete_count", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "athlete_count")]
+    [JsonPropertyName("athlete_count")]
     public int? AthleteCount { get; set; }
 
     /// <summary>
@@ -189,7 +193,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>Whether this segment is considered hazardous</value>
     [DataMember(Name="hazardous", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "hazardous")]
+    [JsonPropertyName("hazardous")]
     public bool? Hazardous { get; set; }
 
     /// <summary>
@@ -197,7 +201,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The number of stars for this segment</value>
     [DataMember(Name="star_count", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "star_count")]
+    [JsonPropertyName("star_count")]
     public int? StarCount { get; set; }
 
 
@@ -241,7 +245,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

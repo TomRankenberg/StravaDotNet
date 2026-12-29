@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,7 +17,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The gear's unique identifier.</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public string Id { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>Resource state, indicates level of detail. Possible values: 2 -> \"summary\", 3 -> \"detail\"</value>
     [DataMember(Name="resource_state", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "resource_state")]
+    [JsonPropertyName("resource_state")]
     public int? ResourceState { get; set; }
 
     /// <summary>
@@ -33,7 +33,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>Whether this gear's is the owner's default one.</value>
     [DataMember(Name="primary", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "primary")]
+    [JsonPropertyName("primary")]
     public bool? Primary { get; set; }
 
     /// <summary>
@@ -41,7 +41,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The gear's name.</value>
     [DataMember(Name="name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "name")]
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
     /// <summary>
@@ -49,7 +49,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The distance logged with this gear.</value>
     [DataMember(Name="distance", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "distance")]
+    [JsonPropertyName("distance")]
     public float? Distance { get; set; }
 
     /// <summary>
@@ -57,7 +57,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The gear's brand name.</value>
     [DataMember(Name="brand_name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "brand_name")]
+    [JsonPropertyName("brand_name")]
     public string BrandName { get; set; }
 
     /// <summary>
@@ -65,7 +65,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The gear's model name.</value>
     [DataMember(Name="model_name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "model_name")]
+    [JsonPropertyName("model_name")]
     public string ModelName { get; set; }
 
     /// <summary>
@@ -73,7 +73,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The gear's frame type (bike only).</value>
     [DataMember(Name="frame_type", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "frame_type")]
+    [JsonPropertyName("frame_type")]
     public int? FrameType { get; set; }
 
     /// <summary>
@@ -81,7 +81,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The gear's description.</value>
     [DataMember(Name="description", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "description")]
+    [JsonPropertyName("description")]
     public string Description { get; set; }
 
 
@@ -110,7 +110,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

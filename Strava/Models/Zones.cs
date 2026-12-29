@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -16,14 +16,14 @@ namespace Strava.NET.Model {
     /// Gets or Sets HeartRate
     /// </summary>
     [DataMember(Name="heart_rate", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "heart_rate")]
+    [JsonPropertyName("heart_rate")]
     public HeartRateZoneRanges HeartRate { get; set; }
 
     /// <summary>
     /// Gets or Sets Power
     /// </summary>
     [DataMember(Name="power", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "power")]
+    [JsonPropertyName("power")]
     public PowerZoneRanges Power { get; set; }
 
 
@@ -45,7 +45,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

@@ -96,6 +96,9 @@ namespace Data.Context
                 .HasOne<StreamSet>()
                 .WithOne(s => s.Latlng)
                 .HasForeignKey<LatLngStream>(ls => ls.StreamSetId);
+            modelBuilder.Entity<LatLngStream>()
+                .Property(ls => ls.Data)
+                .HasConversion(new LatLngStreamConverter());
 
             modelBuilder.Entity<AltitudeStream>().HasKey(ts => ts.AltitudeStreamId);
             modelBuilder.Entity<AltitudeStream>()

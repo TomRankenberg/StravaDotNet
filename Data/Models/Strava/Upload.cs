@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -18,15 +18,19 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The unique identifier of the upload</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public long? Id { get; set; }
+
+    [DataMember(Name = "id_str", EmitDefaultValue = false)]
+    [JsonPropertyName("id_str")]
+    public string? IdStr { get; set; }
 
     /// <summary>
     /// The external identifier of the upload
     /// </summary>
     /// <value>The external identifier of the upload</value>
     [DataMember(Name="external_id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "external_id")]
+    [JsonPropertyName("external_id")]
     public string ExternalId { get; set; }
 
     /// <summary>
@@ -34,7 +38,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The error associated with this upload</value>
     [DataMember(Name="error", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "error")]
+    [JsonPropertyName("error")]
     public string Error { get; set; }
 
     /// <summary>
@@ -42,7 +46,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The status of this upload</value>
     [DataMember(Name="status", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "status")]
+    [JsonPropertyName("status")]
     public string Status { get; set; }
 
     /// <summary>
@@ -50,7 +54,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The identifier of the activity this upload resulted into</value>
     [DataMember(Name="activity_id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "activity_id")]
+    [JsonPropertyName("activity_id")]
     public long? ActivityId { get; set; }
 
 
@@ -75,7 +79,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

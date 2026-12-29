@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,14 +17,14 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The number of photos</value>
     [DataMember(Name="count", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "count")]
+    [JsonPropertyName("count")]
     public int? Count { get; set; }
 
     /// <summary>
     /// Gets or Sets Primary
     /// </summary>
     [DataMember(Name="primary", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "primary")]
+    [JsonPropertyName("primary")]
     public PhotosSummaryPrimary Primary { get; set; }
 
 
@@ -46,7 +46,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

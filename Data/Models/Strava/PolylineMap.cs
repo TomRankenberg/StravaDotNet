@@ -1,6 +1,6 @@
 using System.Text;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Contracts.Interfaces;
 
 namespace Data.Models.Strava
@@ -17,10 +17,13 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The identifier of the map</value>
         [DataMember(Name = "id", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "id")]
+        [JsonPropertyName("id")]
         public string Id { get; set; }
+
+        [JsonIgnore]
         public DetailedActivity Activity { get; set; }
 
+        [JsonIgnore]
         public long? ActivityId { get; set; }
 
         /// <summary>
@@ -28,7 +31,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The polyline of the map</value>
         [DataMember(Name = "polyline", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "polyline")]
+        [JsonPropertyName("polyline")]
         public string? Polyline { get; set; }
 
         /// <summary>
@@ -36,7 +39,7 @@ namespace Data.Models.Strava
         /// </summary>
         /// <value>The summary polyline of the map</value>
         [DataMember(Name = "summary_polyline", EmitDefaultValue = false)]
-        [JsonProperty(PropertyName = "summary_polyline")]
+        [JsonPropertyName("summary_polyline")]
         public string? SummaryPolyline { get; set; }
 
 
@@ -61,7 +64,7 @@ namespace Data.Models.Strava
         /// <returns>JSON string presentation of the object</returns>
         public string ToJson()
         {
-            return JsonConvert.SerializeObject(this, Formatting.Indented);
+            return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
         }
 
     }

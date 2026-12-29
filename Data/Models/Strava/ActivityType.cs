@@ -1,37 +1,45 @@
-using System;
-using System.Text;
-using System.Collections;
-using System.Collections.Generic;
-using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
-namespace Data.Models.Strava
+namespace Data.Models.Strava;
+
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum ActivityType
 {
-
-  /// <summary>
-  /// An enumeration of the types an activity may have.
-  /// </summary>
-  [DataContract]
-  public class ActivityType {
-
-    /// <summary>
-    /// Get the string presentation of the object
-    /// </summary>
-    /// <returns>String presentation of the object</returns>
-    public override string ToString()  {
-      var sb = new StringBuilder();
-      sb.Append("class ActivityType {\n");
-      sb.Append("}\n");
-      return sb.ToString();
-    }
-
-    /// <summary>
-    /// Get the JSON string presentation of the object
-    /// </summary>
-    /// <returns>JSON string presentation of the object</returns>
-    public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
-    }
-
-}
+    AlpineSki,
+    BackcountrySki,
+    Canoeing,
+    Crossfit,
+    EBikeRide,
+    Elliptical,
+    Golf,
+    Handcycle,
+    Hike,
+    IceSkate,
+    InlineSkate,
+    Kayaking,
+    Kitesurf,
+    NordicSki,
+    Ride,
+    RockClimbing,
+    RollerSki,
+    Rowing,
+    Run,
+    Sail,
+    Skateboard,
+    Snowboard,
+    Snowshoe,
+    Soccer,
+    StairStepper,
+    StandUpPaddling,
+    Surfing,
+    Swim,
+    Velomobile,
+    VirtualRide,
+    VirtualRun,
+    Walk,
+    WeightTraining,
+    Wheelchair,
+    Windsurf,
+    Workout,
+    Yoga
 }

@@ -1,11 +1,13 @@
-﻿namespace Contracts.Interfaces
+﻿using Contracts.Enums;
+
+namespace Contracts.Interfaces
 {
     public interface IDetailedActivity
     {
         bool? _Private { get; set; }
         int? AchievementCount { get; set; }
         int? AthleteCount { get; set; }
-        int AthleteId { get; set; }
+        long AthleteId { get; set; }
         float? AverageSpeed { get; set; }
         float? AverageWatts { get; set; }
         float? Calories { get; set; }
@@ -23,7 +25,9 @@
         bool? Flagged { get; set; }
         string? GearId { get; set; }
         bool? HasKudoed { get; set; }
+        bool? HideFromHome { get; set; }
         long? Id { get; set; }
+        string? IdStr { get; set; }
         float? Kilojoules { get; set; }
         int? KudosCount { get; set; }
         bool? Manual { get; set; }
@@ -33,6 +37,8 @@
         int? MovingTime { get; set; }
         string Name { get; set; }
         int? PhotoCount { get; set; }
+        string? SportType { get; set; }
+        List<ActivityTag>? Tags { get; set; }
         string? Polyline { get; set; }
         DateTime? StartDate { get; set; }
         DateTime? StartDateLocal { get; set; }
@@ -42,6 +48,7 @@
         bool? Trainer { get; set; }
         string Type { get; set; }
         long? UploadId { get; set; }
+        string? UploadIdStr { get; set; }
         int? WeightedAverageWatts { get; set; }
         int? WorkoutType { get; set; }
 

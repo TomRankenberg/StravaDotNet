@@ -1,19 +1,20 @@
 ﻿using Contracts.Interfaces;
 using Data.Models.Strava;
-using Newtonsoft.Json;
+using System.Text.Json;
 
 namespace Data.BusinessLogic
 {
     public class DataSaver(IUnitOfWork unitOfWork)
     {
-        public async Task SaveActivity(DetailedActivity activity, int athleteId)
+        public async Task SaveActivity(DetailedActivity activity, long athleteId)
         {
             await unitOfWork.Athletes.AddOrEditAthlete(activity.Athlete);
 
             activity.AthleteId = athleteId;
             activity.Athlete = null;
 
-            DetailedActivity activityCopy = JsonConvert.DeserializeObject<DetailedActivity>(JsonConvert.SerializeObject(activity));
+            DetailedActivity activityCopy = JsonSerializer.Deserialize<DetailedActivity>(JsonSerializer.Serialize(activity))
+                ?? throw new JsonException("Failed to clone the activity.");
             activityCopy.AthleteId = athleteId;
             activityCopy.Map = null;
             activityCopy.SegmentEfforts = null;
@@ -65,7 +66,8 @@ namespace Data.BusinessLogic
 
         public async Task SaveStreams(StreamSet streamSet, long? activityId)
         {
-            StreamSet streamSetCopy = JsonConvert.DeserializeObject<StreamSet>(JsonConvert.SerializeObject(streamSet));
+            StreamSet streamSetCopy = JsonSerializer.Deserialize<StreamSet>(JsonSerializer.Serialize(streamSet))
+                ?? throw new JsonException("Failed to clone the stream set.");
 
             streamSetCopy.ActivityId = activityId;
             streamSetCopy.Altitude = null;

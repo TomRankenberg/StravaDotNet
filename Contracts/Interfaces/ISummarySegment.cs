@@ -15,6 +15,8 @@
         float? MaximumGrade { get; set; }
         string? Name { get; set; }
         string? State { get; set; }
+        List<float?>? StartLatlng { get; set; }
+        List<float?>? EndLatlng { get; set; }
 
         string ToJson();
         string ToString();

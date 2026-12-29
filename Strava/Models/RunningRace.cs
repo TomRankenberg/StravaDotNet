@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,7 +17,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The unique identifier of this race.</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public int? Id { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The name of this race.</value>
     [DataMember(Name="name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "name")]
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
     /// <summary>
@@ -33,7 +33,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The type of this race.</value>
     [DataMember(Name="running_race_type", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "running_race_type")]
+    [JsonPropertyName("running_race_type")]
     public int? RunningRaceType { get; set; }
 
     /// <summary>
@@ -41,7 +41,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The race's distance, in meters.</value>
     [DataMember(Name="distance", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "distance")]
+    [JsonPropertyName("distance")]
     public float? Distance { get; set; }
 
     /// <summary>
@@ -49,7 +49,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The time at which the race begins started in the local timezone.</value>
     [DataMember(Name="start_date_local", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_date_local")]
+    [JsonPropertyName("start_date_local")]
     public DateTime? StartDateLocal { get; set; }
 
     /// <summary>
@@ -57,7 +57,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The name of the city in which the race is taking place.</value>
     [DataMember(Name="city", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "city")]
+    [JsonPropertyName("city")]
     public string City { get; set; }
 
     /// <summary>
@@ -65,7 +65,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The name of the state or geographical region in which the race is taking place.</value>
     [DataMember(Name="state", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "state")]
+    [JsonPropertyName("state")]
     public string State { get; set; }
 
     /// <summary>
@@ -73,7 +73,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The name of the country in which the race is taking place.</value>
     [DataMember(Name="country", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "country")]
+    [JsonPropertyName("country")]
     public string Country { get; set; }
 
     /// <summary>
@@ -81,7 +81,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The set of routes that cover this race's course.</value>
     [DataMember(Name="route_ids", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "route_ids")]
+    [JsonPropertyName("route_ids")]
     public List<int?> RouteIds { get; set; }
 
     /// <summary>
@@ -89,7 +89,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The unit system in which the race should be displayed.</value>
     [DataMember(Name="measurement_preference", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "measurement_preference")]
+    [JsonPropertyName("measurement_preference")]
     public string MeasurementPreference { get; set; }
 
     /// <summary>
@@ -97,7 +97,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The vanity URL of this race on Strava.</value>
     [DataMember(Name="url", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "url")]
+    [JsonPropertyName("url")]
     public string Url { get; set; }
 
     /// <summary>
@@ -105,7 +105,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The URL of this race's website.</value>
     [DataMember(Name="website_url", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "website_url")]
+    [JsonPropertyName("website_url")]
     public string WebsiteUrl { get; set; }
 
 
@@ -137,7 +137,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

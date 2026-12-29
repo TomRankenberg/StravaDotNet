@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -18,15 +18,19 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The unique identifier of the athlete</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
-    public int? Id { get; set; }
+    [JsonPropertyName("id")]
+    public long? Id { get; set; }
+
+    [DataMember(Name = "id_str", EmitDefaultValue = false)]
+    [JsonPropertyName("id_str")]
+    public string? IdStr { get; set; }
 
     /// <summary>
-    /// Resource state, indicates level of detail. Possible values: 1 -> \"meta\", 2 -> \"summary\", 3 -> \"detail\"
+    /// Resource state, indicates level of detail. Possible values: 1 -> "meta", 2 -> "summary", 3 -> "detail"
     /// </summary>
     /// <value>Resource state, indicates level of detail. Possible values: 1 -> \"meta\", 2 -> \"summary\", 3 -> \"detail\"</value>
     [DataMember(Name="resource_state", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "resource_state")]
+    [JsonPropertyName("resource_state")]
     public int? ResourceState { get; set; }
 
     /// <summary>
@@ -34,7 +38,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's first name.</value>
     [DataMember(Name="firstname", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "firstname")]
+    [JsonPropertyName("firstname")]
     public string Firstname { get; set; }
 
     /// <summary>
@@ -42,7 +46,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's last name.</value>
     [DataMember(Name="lastname", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "lastname")]
+    [JsonPropertyName("lastname")]
     public string Lastname { get; set; }
 
     /// <summary>
@@ -50,7 +54,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>URL to a 62x62 pixel profile picture.</value>
     [DataMember(Name="profile_medium", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "profile_medium")]
+    [JsonPropertyName("profile_medium")]
     public string ProfileMedium { get; set; }
 
     /// <summary>
@@ -58,7 +62,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>URL to a 124x124 pixel profile picture.</value>
     [DataMember(Name="profile", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "profile")]
+    [JsonPropertyName("profile")]
     public string Profile { get; set; }
 
     /// <summary>
@@ -66,7 +70,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's city.</value>
     [DataMember(Name="city", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "city")]
+    [JsonPropertyName("city")]
     public string City { get; set; }
 
     /// <summary>
@@ -74,7 +78,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's state or geographical region.</value>
     [DataMember(Name="state", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "state")]
+    [JsonPropertyName("state")]
     public string State { get; set; }
 
     /// <summary>
@@ -82,7 +86,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's country.</value>
     [DataMember(Name="country", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "country")]
+    [JsonPropertyName("country")]
     public string Country { get; set; }
 
     /// <summary>
@@ -90,31 +94,15 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's sex.</value>
     [DataMember(Name="sex", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "sex")]
+    [JsonPropertyName("sex")]
     public string Sex { get; set; }
 
     /// <summary>
-    /// Whether the currently logged-in athlete follows this athlete.
-    /// </summary>
-    /// <value>Whether the currently logged-in athlete follows this athlete.</value>
-    [DataMember(Name="friend", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "friend")]
-    public string Friend { get; set; }
-
-    /// <summary>
-    /// Whether this athlete follows the currently logged-in athlete.
-    /// </summary>
-    /// <value>Whether this athlete follows the currently logged-in athlete.</value>
-    [DataMember(Name="follower", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "follower")]
-    public string Follower { get; set; }
-
-    /// <summary>
-    /// Deprecated.  Use summit field instead. Whether the athlete has any Summit subscription.
+    /// Deprecated. Use summit field instead. Whether the athlete has any Summit subscription.
     /// </summary>
     /// <value>Deprecated.  Use summit field instead. Whether the athlete has any Summit subscription.</value>
     [DataMember(Name="premium", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "premium")]
+    [JsonPropertyName("premium")]
     public bool? Premium { get; set; }
 
     /// <summary>
@@ -122,7 +110,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>Whether the athlete has any Summit subscription.</value>
     [DataMember(Name="summit", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "summit")]
+    [JsonPropertyName("summit")]
     public bool? Summit { get; set; }
 
     /// <summary>
@@ -130,7 +118,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The time at which the athlete was created.</value>
     [DataMember(Name="created_at", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "created_at")]
+    [JsonPropertyName("created_at")]
     public DateTime? CreatedAt { get; set; }
 
     /// <summary>
@@ -138,7 +126,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The time at which the athlete was last updated.</value>
     [DataMember(Name="updated_at", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "updated_at")]
+    [JsonPropertyName("updated_at")]
     public DateTime? UpdatedAt { get; set; }
 
     /// <summary>
@@ -146,7 +134,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's follower count.</value>
     [DataMember(Name="follower_count", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "follower_count")]
+    [JsonPropertyName("follower_count")]
     public int? FollowerCount { get; set; }
 
     /// <summary>
@@ -154,23 +142,15 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's friend count.</value>
     [DataMember(Name="friend_count", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "friend_count")]
+    [JsonPropertyName("friend_count")]
     public int? FriendCount { get; set; }
-
-    /// <summary>
-    /// The number or athletes mutually followed by this athlete and the currently logged-in athlete.
-    /// </summary>
-    /// <value>The number or athletes mutually followed by this athlete and the currently logged-in athlete.</value>
-    [DataMember(Name="mutual_friend_count", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "mutual_friend_count")]
-    public int? MutualFriendCount { get; set; }
 
     /// <summary>
     /// The athlete's preferred unit system.
     /// </summary>
     /// <value>The athlete's preferred unit system.</value>
     [DataMember(Name="measurement_preference", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "measurement_preference")]
+    [JsonPropertyName("measurement_preference")]
     public string MeasurementPreference { get; set; }
 
     /// <summary>
@@ -178,7 +158,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's FTP (Functional Threshold Power).</value>
     [DataMember(Name="ftp", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "ftp")]
+    [JsonPropertyName("ftp")]
     public int? Ftp { get; set; }
 
     /// <summary>
@@ -186,7 +166,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's weight.</value>
     [DataMember(Name="weight", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "weight")]
+    [JsonPropertyName("weight")]
     public float? Weight { get; set; }
 
     /// <summary>
@@ -194,7 +174,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's clubs.</value>
     [DataMember(Name="clubs", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "clubs")]
+    [JsonPropertyName("clubs")]
     public List<SummaryClub> Clubs { get; set; }
 
     /// <summary>
@@ -202,7 +182,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's bikes.</value>
     [DataMember(Name="bikes", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "bikes")]
+    [JsonPropertyName("bikes")]
     public List<SummaryGear> Bikes { get; set; }
 
     /// <summary>
@@ -210,7 +190,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The athlete's shoes.</value>
     [DataMember(Name="shoes", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "shoes")]
+    [JsonPropertyName("shoes")]
     public List<SummaryGear> Shoes { get; set; }
 
 
@@ -231,15 +211,12 @@ namespace Data.Models.Strava
       sb.Append("  State: ").Append(State).Append("\n");
       sb.Append("  Country: ").Append(Country).Append("\n");
       sb.Append("  Sex: ").Append(Sex).Append("\n");
-      sb.Append("  Friend: ").Append(Friend).Append("\n");
-      sb.Append("  Follower: ").Append(Follower).Append("\n");
       sb.Append("  Premium: ").Append(Premium).Append("\n");
       sb.Append("  Summit: ").Append(Summit).Append("\n");
       sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
       sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
       sb.Append("  FollowerCount: ").Append(FollowerCount).Append("\n");
       sb.Append("  FriendCount: ").Append(FriendCount).Append("\n");
-      sb.Append("  MutualFriendCount: ").Append(MutualFriendCount).Append("\n");
       sb.Append("  MeasurementPreference: ").Append(MeasurementPreference).Append("\n");
       sb.Append("  Ftp: ").Append(Ftp).Append("\n");
       sb.Append("  Weight: ").Append(Weight).Append("\n");
@@ -255,7 +232,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -18,7 +18,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The set of segments matching an explorer request</value>
     [DataMember(Name="segments", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "segments")]
+    [JsonPropertyName("segments")]
     public List<ExplorerSegment> Segments { get; set; }
 
 
@@ -39,7 +39,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

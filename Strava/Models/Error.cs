@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,7 +17,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The code associated with this error.</value>
     [DataMember(Name="code", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "code")]
+    [JsonPropertyName("code")]
     public string Code { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The specific field or aspect of the resource associated with this error.</value>
     [DataMember(Name="field", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "field")]
+    [JsonPropertyName("field")]
     public string Field { get; set; }
 
     /// <summary>
@@ -33,7 +33,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The type of resource associated with this error.</value>
     [DataMember(Name="resource", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "resource")]
+    [JsonPropertyName("resource")]
     public string Resource { get; set; }
 
 
@@ -56,7 +56,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

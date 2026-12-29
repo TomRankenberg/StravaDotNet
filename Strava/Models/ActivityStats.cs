@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,7 +17,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The longest distance ridden by the athlete.</value>
     [DataMember(Name="biggest_ride_distance", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "biggest_ride_distance")]
+    [JsonPropertyName("biggest_ride_distance")]
     public double? BiggestRideDistance { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The highest climb ridden by the athlete.</value>
     [DataMember(Name="biggest_climb_elevation_gain", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "biggest_climb_elevation_gain")]
+    [JsonPropertyName("biggest_climb_elevation_gain")]
     public double? BiggestClimbElevationGain { get; set; }
 
     /// <summary>
@@ -33,7 +33,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The recent (last 4 weeks) ride stats for the athlete.</value>
     [DataMember(Name="recent_ride_totals", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "recent_ride_totals")]
+    [JsonPropertyName("recent_ride_totals")]
     public ActivityTotal RecentRideTotals { get; set; }
 
     /// <summary>
@@ -41,7 +41,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The recent (last 4 weeks) run stats for the athlete.</value>
     [DataMember(Name="recent_run_totals", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "recent_run_totals")]
+    [JsonPropertyName("recent_run_totals")]
     public ActivityTotal RecentRunTotals { get; set; }
 
     /// <summary>
@@ -49,7 +49,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The recent (last 4 weeks) swim stats for the athlete.</value>
     [DataMember(Name="recent_swim_totals", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "recent_swim_totals")]
+    [JsonPropertyName("recent_swim_totals")]
     public ActivityTotal RecentSwimTotals { get; set; }
 
     /// <summary>
@@ -57,7 +57,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The year to date ride stats for the athlete.</value>
     [DataMember(Name="ytd_ride_totals", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "ytd_ride_totals")]
+    [JsonPropertyName("ytd_ride_totals")]
     public ActivityTotal YtdRideTotals { get; set; }
 
     /// <summary>
@@ -65,7 +65,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The year to date run stats for the athlete.</value>
     [DataMember(Name="ytd_run_totals", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "ytd_run_totals")]
+    [JsonPropertyName("ytd_run_totals")]
     public ActivityTotal YtdRunTotals { get; set; }
 
     /// <summary>
@@ -73,7 +73,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The year to date swim stats for the athlete.</value>
     [DataMember(Name="ytd_swim_totals", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "ytd_swim_totals")]
+    [JsonPropertyName("ytd_swim_totals")]
     public ActivityTotal YtdSwimTotals { get; set; }
 
     /// <summary>
@@ -81,7 +81,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The all time ride stats for the athlete.</value>
     [DataMember(Name="all_ride_totals", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "all_ride_totals")]
+    [JsonPropertyName("all_ride_totals")]
     public ActivityTotal AllRideTotals { get; set; }
 
     /// <summary>
@@ -89,7 +89,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The all time run stats for the athlete.</value>
     [DataMember(Name="all_run_totals", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "all_run_totals")]
+    [JsonPropertyName("all_run_totals")]
     public ActivityTotal AllRunTotals { get; set; }
 
     /// <summary>
@@ -97,7 +97,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The all time swim stats for the athlete.</value>
     [DataMember(Name="all_swim_totals", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "all_swim_totals")]
+    [JsonPropertyName("all_swim_totals")]
     public ActivityTotal AllSwimTotals { get; set; }
 
 
@@ -128,7 +128,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

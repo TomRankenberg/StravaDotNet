@@ -1,7 +1,7 @@
 ﻿using Contracts.Interfaces;
 using Data.BusinessLogic;
 using Data.Models.Strava;
-using Newtonsoft.Json;
+using System.Text.Json;
 
 namespace StravaDotNet.Components.Services
 {
@@ -11,7 +11,7 @@ namespace StravaDotNet.Components.Services
 
         public async Task SaveActivities(string activitiesJson, string? token)
         {
-            List<DetailedActivity>? activities = JsonConvert.DeserializeObject<List<DetailedActivity>>(activitiesJson);
+            List<DetailedActivity>? activities = JsonSerializer.Deserialize<List<DetailedActivity>>(activitiesJson);
 
             if (activities == null || activities.Count == 0)
             {
@@ -26,7 +26,7 @@ namespace StravaDotNet.Components.Services
                     continue;
                 }
 
-                DetailedActivity? detailedActivity = JsonConvert.DeserializeObject<DetailedActivity>(activityString);
+                DetailedActivity? detailedActivity = JsonSerializer.Deserialize<DetailedActivity>(activityString);
 
                 if (detailedActivity == null)
                 {

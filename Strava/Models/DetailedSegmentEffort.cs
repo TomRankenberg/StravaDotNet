@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Strava.NET.Model {
 
@@ -17,7 +17,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The unique identifier of this effort</value>
     [DataMember(Name="id", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "id")]
+    [JsonPropertyName("id")]
     public long? Id { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The effort's elapsed time</value>
     [DataMember(Name="elapsed_time", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "elapsed_time")]
+    [JsonPropertyName("elapsed_time")]
     public int? ElapsedTime { get; set; }
 
     /// <summary>
@@ -33,7 +33,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The time at which the effort was started.</value>
     [DataMember(Name="start_date", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_date")]
+    [JsonPropertyName("start_date")]
     public DateTime? StartDate { get; set; }
 
     /// <summary>
@@ -41,7 +41,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The time at which the effort was started in the local timezone.</value>
     [DataMember(Name="start_date_local", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_date_local")]
+    [JsonPropertyName("start_date_local")]
     public DateTime? StartDateLocal { get; set; }
 
     /// <summary>
@@ -49,7 +49,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The effort's distance in meters</value>
     [DataMember(Name="distance", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "distance")]
+    [JsonPropertyName("distance")]
     public float? Distance { get; set; }
 
     /// <summary>
@@ -57,7 +57,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>Whether this effort is the current best on the leaderboard</value>
     [DataMember(Name="is_kom", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "is_kom")]
+    [JsonPropertyName("is_kom")]
     public bool? IsKom { get; set; }
 
     /// <summary>
@@ -65,21 +65,21 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The name of the segment on which this effort was performed</value>
     [DataMember(Name="name", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "name")]
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
     /// <summary>
     /// Gets or Sets Activity
     /// </summary>
     [DataMember(Name="activity", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "activity")]
+    [JsonPropertyName("activity")]
     public MetaActivity Activity { get; set; }
 
     /// <summary>
     /// Gets or Sets Athlete
     /// </summary>
     [DataMember(Name="athlete", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "athlete")]
+    [JsonPropertyName("athlete")]
     public MetaAthlete Athlete { get; set; }
 
     /// <summary>
@@ -87,7 +87,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The effort's moving time</value>
     [DataMember(Name="moving_time", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "moving_time")]
+    [JsonPropertyName("moving_time")]
     public int? MovingTime { get; set; }
 
     /// <summary>
@@ -95,7 +95,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The start index of this effort in its activity's stream</value>
     [DataMember(Name="start_index", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "start_index")]
+    [JsonPropertyName("start_index")]
     public int? StartIndex { get; set; }
 
     /// <summary>
@@ -103,7 +103,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The end index of this effort in its activity's stream</value>
     [DataMember(Name="end_index", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "end_index")]
+    [JsonPropertyName("end_index")]
     public int? EndIndex { get; set; }
 
     /// <summary>
@@ -111,7 +111,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The effort's average cadence</value>
     [DataMember(Name="average_cadence", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "average_cadence")]
+    [JsonPropertyName("average_cadence")]
     public float? AverageCadence { get; set; }
 
     /// <summary>
@@ -119,7 +119,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The average wattage of this effort</value>
     [DataMember(Name="average_watts", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "average_watts")]
+    [JsonPropertyName("average_watts")]
     public float? AverageWatts { get; set; }
 
     /// <summary>
@@ -127,7 +127,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>For riding efforts, whether the wattage was reported by a dedicated recording device</value>
     [DataMember(Name="device_watts", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "device_watts")]
+    [JsonPropertyName("device_watts")]
     public bool? DeviceWatts { get; set; }
 
     /// <summary>
@@ -135,7 +135,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The heart heart rate of the athlete during this effort</value>
     [DataMember(Name="average_heartrate", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "average_heartrate")]
+    [JsonPropertyName("average_heartrate")]
     public float? AverageHeartrate { get; set; }
 
     /// <summary>
@@ -143,14 +143,14 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The maximum heart rate of the athlete during this effort</value>
     [DataMember(Name="max_heartrate", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "max_heartrate")]
+    [JsonPropertyName("max_heartrate")]
     public float? MaxHeartrate { get; set; }
 
     /// <summary>
     /// Gets or Sets Segment
     /// </summary>
     [DataMember(Name="segment", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "segment")]
+    [JsonPropertyName("segment")]
     public SummarySegment Segment { get; set; }
 
     /// <summary>
@@ -158,7 +158,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The rank of the effort on the global leaderboard if it belongs in the top 10 at the time of upload</value>
     [DataMember(Name="kom_rank", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "kom_rank")]
+    [JsonPropertyName("kom_rank")]
     public int? KomRank { get; set; }
 
     /// <summary>
@@ -166,7 +166,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>The rank of the effort on the athlete's leaderboard if it belongs in the top 3 at the time of upload</value>
     [DataMember(Name="pr_rank", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "pr_rank")]
+    [JsonPropertyName("pr_rank")]
     public int? PrRank { get; set; }
 
     /// <summary>
@@ -174,7 +174,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <value>Whether this effort should be hidden when viewed within an activity</value>
     [DataMember(Name="hidden", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "hidden")]
+    [JsonPropertyName("hidden")]
     public bool? Hidden { get; set; }
 
 
@@ -215,7 +215,7 @@ namespace Strava.NET.Model {
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }

@@ -105,7 +105,7 @@ namespace Data.Migrations
                     b.Property<int?>("AthleteCount")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("AthleteId")
+                    b.Property<long>("AthleteId")
                         .HasColumnType("INTEGER");
 
                     b.Property<float?>("AverageSpeed")
@@ -506,7 +506,7 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Data.Models.Strava.MetaAthlete", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 

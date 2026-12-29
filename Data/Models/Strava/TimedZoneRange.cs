@@ -3,7 +3,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Data.Models.Strava
 {
@@ -18,7 +18,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The minimum value in the range.</value>
     [DataMember(Name="min", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "min")]
+    [JsonPropertyName("min")]
     public int? Min { get; set; }
 
     /// <summary>
@@ -26,7 +26,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The maximum value in the range.</value>
     [DataMember(Name="max", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "max")]
+    [JsonPropertyName("max")]
     public int? Max { get; set; }
 
     /// <summary>
@@ -34,7 +34,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <value>The number of seconds spent in this zone</value>
     [DataMember(Name="time", EmitDefaultValue=false)]
-    [JsonProperty(PropertyName = "time")]
+    [JsonPropertyName("time")]
     public int? Time { get; set; }
 
 
@@ -57,7 +57,7 @@ namespace Data.Models.Strava
     /// </summary>
     /// <returns>JSON string presentation of the object</returns>
     public string ToJson() {
-      return JsonConvert.SerializeObject(this, Formatting.Indented);
+      return System.Text.Json.JsonSerializer.Serialize(this, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
     }
 
 }
