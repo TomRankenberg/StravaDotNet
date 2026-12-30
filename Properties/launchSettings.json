@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "Docker Compose": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "composeLaunchAction": "LaunchBrowser",
+      "launchUrl": "http://localhost:7080",
+      "serviceActions": {
+        "strava-app": "StartDebugging",
+        "postgres": "StartWithoutDebugging",
+        "caddy": "StartWithoutDebugging"
+      }
+    }
+  }
+}

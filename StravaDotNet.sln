@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Statistics", "Statistics\St
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Contracts", "Contracts\Contracts.csproj", "{130F01E4-52D7-435F-A44A-023C07EFE855}"
 EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{6AD8612B-F951-4AF8-A39E-93AFB4C48ABB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,8 @@ Global
 		{130F01E4-52D7-435F-A44A-023C07EFE855}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{130F01E4-52D7-435F-A44A-023C07EFE855}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{130F01E4-52D7-435F-A44A-023C07EFE855}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6AD8612B-F951-4AF8-A39E-93AFB4C48ABB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6AD8612B-F951-4AF8-A39E-93AFB4C48ABB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
