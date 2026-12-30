@@ -3,13 +3,15 @@ using Data.BusinessLogic;
 using Data.Models;
 using Data.Models.Strava;
 using Microsoft.AspNetCore.Mvc;
+using StravaDotNet.Components.Services;
 
 namespace StravaDotNet.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     public class StravaController(IStravaUserRepo userRepo, IUnitOfWork unitOfWork, IConfiguration configuration,
-        IAuthService authService, IStravaService stravaService, ISavingService savingService) : ControllerBase
+        IAuthService authService, IStravaService stravaService,
+        IActivityRetrievalJobService retrievalJobService) : ControllerBase
     {
         private string? Token { get; set; }
 
@@ -29,11 +31,12 @@ namespace StravaDotNet.Controllers
                 return BadRequest("The from date must be on or before the to date.");
             }
 
-            if (Token == null)
+            IStravaUser? stravaUser = await userRepo.GetUserByIdAsync(1);
+            if (stravaUser == null || string.IsNullOrWhiteSpace(stravaUser.AccessToken))
             {
-                IStravaUser stravaUser = await userRepo.GetUserByIdAsync(1);
-                Token = stravaUser.AccessToken;
+                return Unauthorized("A valid Strava access token is required.");
             }
+            Token = stravaUser.AccessToken;
 
             long after;
             long? before = null;
@@ -53,17 +56,17 @@ namespace StravaDotNet.Controllers
                 after = new DateTimeOffset(latestActivityTime).ToUnixTimeSeconds();
             }
 
-            string? activitiesJson = await stravaService.RetrieveActivities(Token, after, before);
+            Guid jobId = retrievalJobService.Enqueue(stravaUser.AccessToken, after, before);
+            return AcceptedAtAction(nameof(GetActivityRetrievalJobStatus), new { jobId }, new { jobId });
+        }
 
-            if (activitiesJson != null )
-            {
-                await savingService.SaveActivities(activitiesJson, Token);
-                return Ok(activitiesJson);
-            }
-            else
-            {
-                return BadRequest();
-            }
+        [HttpGet]
+        [Route("GetActivityRetrievalJobStatus/{jobId:guid}")]
+        public IActionResult GetActivityRetrievalJobStatus(Guid jobId)
+        {
+            return retrievalJobService.TryGetStatus(jobId, out ActivityRetrievalJobStatus status)
+                ? Ok(status)
+                : NotFound();
         }
 
         [HttpGet]

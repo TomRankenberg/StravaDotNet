@@ -6,7 +6,7 @@ namespace StravaDotNet.Components.Services
 {
     public class StravaService(HttpClient client, IStravaUserRepo userRepo) : IStravaService
     {
-        public async Task<string?> RetrieveActivities(string? token, long after, long? before = null)
+        public async Task<string?> RetrieveActivities(string? token, long after, long? before = null, IProgress<int>? progress = null)
         {
             string tokenString = $"?access_token={token}";
             string afterString = $"&after={after}";
@@ -27,6 +27,7 @@ namespace StravaDotNet.Components.Services
                 string data = response.Content.ReadAsStringAsync().Result;
 
                 activities = JsonSerializer.Deserialize<List<DetailedActivity>>(data);
+                progress?.Report(activities?.Count ?? 0);
 
                 while (activities != null && activities.Count == 50)
                 {
@@ -43,6 +44,7 @@ namespace StravaDotNet.Components.Services
                     else
                     {
                         activities.AddRange(extraActivities);
+                        progress?.Report(activities.Count);
                     }
                 }
             }

@@ -9,37 +9,31 @@ namespace StravaDotNet.Components.Services
     {
         private readonly DataSaver dataSaver = new(unitOfWork);
 
-        public async Task SaveActivities(string activitiesJson, string? token)
+        public async Task SaveActivities(string activitiesJson, string? token, IProgress<int>? progress = null)
         {
             List<DetailedActivity>? activities = JsonSerializer.Deserialize<List<DetailedActivity>>(activitiesJson);
-
-            if (activities == null || activities.Count == 0)
+            if (activities == null)
             {
-                return;
+                throw new JsonException("Failed to deserialize the activity list.");
             }
 
-            foreach (DetailedActivity activity in activities)
+            for (int index = 0; index < activities.Count; index++)
             {
+                DetailedActivity activity = activities[index];
                 string? activityString = await stravaService.GetActivityById(activity.Id, token);
                 if (activityString == null)
                 {
-                    continue;
+                    throw new InvalidOperationException($"Failed to retrieve details for activity ID {activity.Id}.");
                 }
 
                 DetailedActivity? detailedActivity = JsonSerializer.Deserialize<DetailedActivity>(activityString);
-
                 if (detailedActivity == null)
                 {
-                    continue;
+                    throw new JsonException($"Failed to deserialize details for activity ID {activity.Id}.");
                 }
-                try
-                {
-                    await dataSaver.SaveActivity(detailedActivity, detailedActivity.Athlete.Id);
-                }
-                catch (Exception e)
-                {
-                    Console.WriteLine(e.Message);
-                }
+
+                await dataSaver.SaveActivity(detailedActivity, detailedActivity.Athlete.Id);
+                progress?.Report(index + 1);
             }
         }
     }

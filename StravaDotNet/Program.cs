@@ -80,6 +80,9 @@ builder.Services.AddScoped<HeatmapService>();
 builder.Services.AddScoped<DataRetrievalService>();
 builder.Services.AddScoped<PlottingHelperService>();
 builder.Services.AddScoped<ISavingService, SavingService>();
+builder.Services.AddSingleton<ActivityRetrievalJobService>();
+builder.Services.AddSingleton<IActivityRetrievalJobService>(services => services.GetRequiredService<ActivityRetrievalJobService>());
+builder.Services.AddHostedService(services => services.GetRequiredService<ActivityRetrievalJobService>());
 builder.Services.AddHttpClient<IAuthService, AuthService>();
 builder.Services.AddHttpClient<IStravaService, StravaService>();
 
