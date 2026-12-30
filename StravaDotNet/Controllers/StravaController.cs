@@ -22,8 +22,9 @@ namespace StravaDotNet.Controllers
                 IStravaUser stravaUser = await userRepo.GetUserByIdAsync(1);
                 Token = stravaUser.AccessToken;
             }
-            DateTime? latestActivityTime = await unitOfWork.Activities.GetLatestActivityTimeAsync();
-            long after = latestActivityTime != null ? ((DateTimeOffset)latestActivityTime.Value).ToUnixTimeSeconds() : 0;
+            DateTime latestActivityTime = await unitOfWork.Activities.GetLatestActivityTimeAsync()
+                ?? new DateTime(2015, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            long after = new DateTimeOffset(latestActivityTime).ToUnixTimeSeconds();
             string? activitiesJson = await stravaService.RetrieveActivities(Token, after);
 
             if (activitiesJson != null )
@@ -74,11 +75,11 @@ namespace StravaDotNet.Controllers
         public IActionResult ConnectToStrava()
         {
             string clientId = configuration["StravaUser:ClientId"];
-            string baseUrl = configuration["AppSettings:BaseAddress"];
+            string baseUrl = configuration["AppSettings:PublicBaseAddress"] ?? configuration["AppSettings:BaseAddress"];
             string redirectUri = $"{baseUrl}/api/Strava/StravaCallback";
             string state = Guid.NewGuid().ToString();
 
-            var stravaAuthUrl = $"https://www.strava.com/oauth/authorize?client_id={clientId}&response_type=code&redirect_uri={redirectUri}&scope=read,activity:read_all&state={state}";
+            var stravaAuthUrl = $"https://www.strava.com/oauth/authorize?client_id={clientId}&response_type=code&redirect_uri={Uri.EscapeDataString(redirectUri)}&scope=read,activity:read_all&state={state}";
             return new JsonResult(new { url = stravaAuthUrl });
         }
 
