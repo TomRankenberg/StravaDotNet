@@ -83,11 +83,11 @@
         return false;
 	}
 
-    private async Task GetActivitiesAsync()
+    private async Task GetActivitiesAsync(bool retrieveAll = false)
     {
         isLoading = true;
         isDataLoaded = false;
-        string requestUri = $"{Options.Value.BaseAddress}/api/Strava/GetActivitiesAsync";
+        string requestUri = $"{Options.Value.BaseAddress}/api/Strava/GetActivitiesAsync?retrieveAll={retrieveAll}";
         try
         {
             var response = await Http.GetAsync(requestUri);            
@@ -144,6 +144,7 @@
     {
         <form>
             <button type="button" class="btn btn-primary" @onclick="() => GetActivitiesAsync()">Update activities</button>
+            <button type="button" class="btn btn-secondary" @onclick="() => GetActivitiesAsync(true)">Retrieve all data</button>
         </form>
     }
 

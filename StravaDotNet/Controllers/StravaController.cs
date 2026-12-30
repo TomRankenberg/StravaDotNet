@@ -15,15 +15,17 @@ namespace StravaDotNet.Controllers
 
         [HttpGet]
         [Route("GetActivitiesAsync")]
-        public async Task<IActionResult> GetActivitiesAsync()
+        public async Task<IActionResult> GetActivitiesAsync([FromQuery] bool retrieveAll = false)
         {
             if (Token == null)
             {
                 IStravaUser stravaUser = await userRepo.GetUserByIdAsync(1);
                 Token = stravaUser.AccessToken;
             }
-            DateTime latestActivityTime = await unitOfWork.Activities.GetLatestActivityTimeAsync()
-                ?? new DateTime(2015, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            DateTime activityRangeStart = new DateTime(2015, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            DateTime latestActivityTime = retrieveAll
+                ? activityRangeStart
+                : await unitOfWork.Activities.GetLatestActivityTimeAsync() ?? activityRangeStart;
             long after = new DateTimeOffset(latestActivityTime).ToUnixTimeSeconds();
             string? activitiesJson = await stravaService.RetrieveActivities(Token, after);
 

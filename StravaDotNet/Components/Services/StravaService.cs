@@ -31,8 +31,8 @@ namespace StravaDotNet.Components.Services
                 {
                     page++;
                     numberOfPages = $"&page={page}";
-                    url = path + tokenString + activitiesToGet + numberOfPages;
-                    response = await new HttpClient().GetAsync(url);
+                    url = path + tokenString + activitiesToGet + numberOfPages + afterString;
+                    response = await client.GetAsync(url);
                     data = response.Content.ReadAsStringAsync().Result;
                     List<DetailedActivity>? extraActivities = JsonSerializer.Deserialize<List<DetailedActivity>>(data);
                     if (extraActivities == null)
