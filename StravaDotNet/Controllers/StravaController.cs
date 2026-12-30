@@ -15,19 +15,45 @@ namespace StravaDotNet.Controllers
 
         [HttpGet]
         [Route("GetActivitiesAsync")]
-        public async Task<IActionResult> GetActivitiesAsync([FromQuery] bool retrieveAll = false)
+        public async Task<IActionResult> GetActivitiesAsync(
+            [FromQuery] bool retrieveAll = false,
+            [FromQuery] DateOnly? from = null,
+            [FromQuery] DateOnly? to = null)
         {
+            if (from.HasValue != to.HasValue)
+            {
+                return BadRequest("Both from and to dates are required for a date-range retrieval.");
+            }
+            if (from.HasValue && from.Value > to!.Value)
+            {
+                return BadRequest("The from date must be on or before the to date.");
+            }
+
             if (Token == null)
             {
                 IStravaUser stravaUser = await userRepo.GetUserByIdAsync(1);
                 Token = stravaUser.AccessToken;
             }
-            DateTime activityRangeStart = new DateTime(2015, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-            DateTime latestActivityTime = retrieveAll
-                ? activityRangeStart
-                : await unitOfWork.Activities.GetLatestActivityTimeAsync() ?? activityRangeStart;
-            long after = new DateTimeOffset(latestActivityTime).ToUnixTimeSeconds();
-            string? activitiesJson = await stravaService.RetrieveActivities(Token, after);
+
+            long after;
+            long? before = null;
+            if (from.HasValue && to.HasValue)
+            {
+                DateTime fromUtc = from.Value.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+                DateTime toExclusiveUtc = to.Value.AddDays(1).ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+                after = new DateTimeOffset(fromUtc).ToUnixTimeSeconds() - 1;
+                before = new DateTimeOffset(toExclusiveUtc).ToUnixTimeSeconds();
+            }
+            else
+            {
+                DateTime activityRangeStart = new DateTime(2015, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+                DateTime latestActivityTime = retrieveAll
+                    ? activityRangeStart
+                    : await unitOfWork.Activities.GetLatestActivityTimeAsync() ?? activityRangeStart;
+                after = new DateTimeOffset(latestActivityTime).ToUnixTimeSeconds();
+            }
+
+            string? activitiesJson = await stravaService.RetrieveActivities(Token, after, before);
 
             if (activitiesJson != null )
             {

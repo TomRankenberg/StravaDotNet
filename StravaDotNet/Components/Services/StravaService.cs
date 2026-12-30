@@ -6,17 +6,18 @@ namespace StravaDotNet.Components.Services
 {
     public class StravaService(HttpClient client, IStravaUserRepo userRepo) : IStravaService
     {
-        public async Task<string?> RetrieveActivities(string? token, long after)
+        public async Task<string?> RetrieveActivities(string? token, long after, long? before = null)
         {
             string tokenString = $"?access_token={token}";
             string afterString = $"&after={after}";
+            string beforeString = before.HasValue ? $"&before={before.Value}" : string.Empty;
 
             string activitiesToGet = "&per_page=50";
             int page = 1;
             string numberOfPages = $"&page={page}";
             string path = "https://www.strava.com/api/v3/athlete/activities/";
 
-            string url = path + tokenString + activitiesToGet + numberOfPages + afterString;
+            string url = path + tokenString + activitiesToGet + numberOfPages + afterString + beforeString;
 
             HttpResponseMessage response = await client.GetAsync(url);
 
@@ -31,7 +32,7 @@ namespace StravaDotNet.Components.Services
                 {
                     page++;
                     numberOfPages = $"&page={page}";
-                    url = path + tokenString + activitiesToGet + numberOfPages + afterString;
+                    url = path + tokenString + activitiesToGet + numberOfPages + afterString + beforeString;
                     response = await client.GetAsync(url);
                     data = response.Content.ReadAsStringAsync().Result;
                     List<DetailedActivity>? extraActivities = JsonSerializer.Deserialize<List<DetailedActivity>>(data);
