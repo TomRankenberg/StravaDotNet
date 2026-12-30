@@ -198,6 +198,15 @@ namespace StravaDotNet.Components.Services
                 })
                 .ToList();
 
+            if (groupedByYear.Count == 0)
+            {
+                return JsonSerializer.Serialize(new
+                {
+                    labels = GetCumulativeChartLabels(),
+                    datasets = Array.Empty<object>()
+                });
+            }
+
             var minYear = groupedByYear.Min(g => g.Year);
             var maxYear = groupedByYear.Max(g => g.Year);
 
@@ -243,6 +252,15 @@ namespace StravaDotNet.Components.Services
                 })
                 .ToList();
 
+            if (groupedByYear.Count == 0)
+            {
+                return JsonSerializer.Serialize(new
+                {
+                    labels = GetCumulativeChartLabels(),
+                    datasets = Array.Empty<object>()
+                });
+            }
+
             var minYear = groupedByYear.Min(g => g.Year);
             var maxYear = groupedByYear.Max(g => g.Year);
 
@@ -262,6 +280,13 @@ namespace StravaDotNet.Components.Services
             };
 
             return JsonSerializer.Serialize(chartData);
+        }
+
+        private static IEnumerable<string> GetCumulativeChartLabels()
+        {
+            return Enumerable.Range(1, 12)
+                .SelectMany(month => Enumerable.Range(1, DateTime.DaysInMonth(2023, month))
+                    .Select(day => new DateTime(2023, month, day).ToString("dd-MM")));
         }
     }
 }
