@@ -14,6 +14,12 @@
     private bool isLoading = false;
     private bool isDataLoaded = false;
     private bool isStravaConnected;
+    private DateTime? fromDate = new DateTime(2025, 6, 1);
+    private DateTime? toDate = new DateTime(2025, 6, 30);
+    private string? retrievalError;
+    private string? retrievalStage;
+    private int retrievalCurrent;
+    private int? retrievalTotal;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -83,49 +89,118 @@
         return false;
 	}
 
-    private async Task GetActivitiesAsync()
+    private async Task GetActivitiesAsync(bool retrieveAll = false)
     {
-        isLoading = true;
-        isDataLoaded = false;
-        string requestUri = $"{Options.Value.BaseAddress}/api/Strava/GetActivitiesAsync";
-        try
-        {
-            var response = await Http.GetAsync(requestUri);            
-            isDataLoaded = true;
-            await GetStreamsAsync();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error fetching data: {ex.Message}");
-        }
-        finally
-        {
-            isLoading = false;
-        }
+        string requestUri = $"{Options.Value.BaseAddress}/api/Strava/GetActivitiesAsync?retrieveAll={retrieveAll}";
+        await RetrieveDataAsync(requestUri);
     }
 
-    private async Task GetStreamsAsync(){
+    private async Task GetActivitiesForPeriodAsync()
+    {
+        if (!fromDate.HasValue || !toDate.HasValue)
+        {
+            retrievalError = "Select both a start date and an end date.";
+            return;
+        }
+        if (fromDate.Value.Date > toDate.Value.Date)
+        {
+            retrievalError = "The start date must be on or before the end date.";
+            return;
+        }
+
+        string from = Uri.EscapeDataString(fromDate.Value.ToString("yyyy-MM-dd"));
+        string to = Uri.EscapeDataString(toDate.Value.ToString("yyyy-MM-dd"));
+        string requestUri = $"{Options.Value.BaseAddress}/api/Strava/GetActivitiesAsync?from={from}&to={to}";
+        await RetrieveDataAsync(requestUri);
+    }
+
+	private async Task RetrieveDataAsync(string requestUri)
+	{
 		isLoading = true;
 		isDataLoaded = false;
-		string requestUri = $"{Options.Value.BaseAddress}/api/Strava/GetStreamsAsync";
+		retrievalError = null;
+		retrievalStage = "Starting retrieval";
+		retrievalCurrent = 0;
+		retrievalTotal = null;
 		try
 		{
-			var response = await Http.GetAsync(requestUri);
-			if (response.IsSuccessStatusCode)
+			using HttpResponseMessage response = await Http.GetAsync(requestUri);
+			if (!response.IsSuccessStatusCode)
 			{
-				Console.WriteLine("Streams retrieved successfully.");
+				retrievalError = $"Could not start retrieval ({(int)response.StatusCode}): {await response.Content.ReadAsStringAsync()}";
+				return;
 			}
-			isDataLoaded = true;
+
+			RetrievalJobResponse? job = await response.Content.ReadFromJsonAsync<RetrievalJobResponse>();
+			if (job == null || job.JobId == Guid.Empty)
+			{
+				retrievalError = "The server did not return a valid retrieval job ID.";
+				return;
+			}
+
+			await PollRetrievalJobAsync(job.JobId);
 		}
 		catch (Exception ex)
 		{
-			Console.WriteLine($"Error fetching data: {ex.Message}");
+			retrievalError = $"Error retrieving data: {ex.Message}";
+			Console.WriteLine(retrievalError);
 		}
 		finally
 		{
 			isLoading = false;
 		}
-    }
+	}
+
+	private async Task PollRetrievalJobAsync(Guid jobId)
+	{
+		string statusUri = $"{Options.Value.BaseAddress}/api/Strava/GetActivityRetrievalJobStatus/{jobId}";
+		while (true)
+		{
+			await Task.Delay(TimeSpan.FromSeconds(2));
+			using HttpResponseMessage response = await Http.GetAsync(statusUri);
+			if (!response.IsSuccessStatusCode)
+			{
+				retrievalError = $"Could not read retrieval status ({(int)response.StatusCode}): {await response.Content.ReadAsStringAsync()}";
+				return;
+			}
+
+			RetrievalJobStatusResponse? status = await response.Content.ReadFromJsonAsync<RetrievalJobStatusResponse>();
+			if (status == null)
+			{
+				retrievalError = "The server returned an invalid retrieval job status.";
+				return;
+			}
+
+			retrievalStage = status.Stage;
+			retrievalCurrent = status.Current;
+			retrievalTotal = status.Total;
+			await InvokeAsync(StateHasChanged);
+			if (status.Status == "Completed")
+			{
+				isDataLoaded = true;
+				return;
+			}
+			if (status.Status == "Failed")
+			{
+				retrievalError = status.Error ?? "Activity retrieval failed.";
+				return;
+			}
+		}
+	}
+
+	private sealed class RetrievalJobResponse
+	{
+		public Guid JobId { get; set; }
+	}
+
+	private sealed class RetrievalJobStatusResponse
+	{
+		public string Status { get; set; } = string.Empty;
+		public string Stage { get; set; } = string.Empty;
+		public int Current { get; set; }
+		public int? Total { get; set; }
+		public string? Error { get; set; }
+	}
 
     public class JsonResponse
     {
@@ -143,16 +218,38 @@
 @if (isStravaConnected)
     {
         <form>
-            <button type="button" class="btn btn-primary" @onclick="() => GetActivitiesAsync()">Update activities</button>
+            <button type="button" class="btn btn-primary" disabled="@isLoading" @onclick="() => GetActivitiesAsync()">Update activities</button>
+            <button type="button" class="btn btn-secondary" disabled="@isLoading" @onclick="() => GetActivitiesAsync(true)">Retrieve all data</button>
         </form>
+        <div class="mt-3">
+            <label for="fromDate">From</label>
+            <input id="fromDate" type="date" class="form-control" @bind="fromDate" />
+            <label for="toDate">Through (inclusive)</label>
+            <input id="toDate" type="date" class="form-control" @bind="toDate" />
+            <button type="button" class="btn btn-outline-primary mt-2" disabled="@isLoading" @onclick="GetActivitiesForPeriodAsync">Retrieve period</button>
+        </div>
     }
 
     @if (isLoading)
     {
-        <p>Loading...</p>
+        <p>@retrievalStage</p>
+        @if (retrievalTotal.HasValue)
+        {
+            <p>@retrievalCurrent of @retrievalTotal</p>
+            <progress value="@retrievalCurrent" max="@Math.Max(retrievalTotal.Value, 1)"></progress>
+        }
+        else if (retrievalCurrent > 0)
+        {
+            <p>@retrievalCurrent activities fetched</p>
+        }
     }
     else if (isDataLoaded)
     {
-        <h5>Activities retrieved!</h5>
+        <h5>Activities and streams retrieved!</h5>
+    }
+
+    @if (!string.IsNullOrEmpty(retrievalError))
+    {
+        <p class="text-danger">@retrievalError</p>
     }
 </div>

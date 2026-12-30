@@ -49,33 +49,40 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 // Configure HttpClientHandler to skip certificate validation in development
 // This is needed for self-signed certificates when using docker-compose
-var httpClientHandler = new HttpClientHandler();
-if (builder.Environment.IsDevelopment())
+HttpMessageHandler CreateHttpClientHandler()
 {
-    httpClientHandler.ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true;
+    var handler = new HttpClientHandler();
+    if (builder.Environment.IsDevelopment())
+    {
+        handler.ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true;
+    }
+    return handler;
 }
 
 builder.Services.AddHttpClient<DetailedActivityService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration.GetSection("AppSettings")["BaseAddress"]);
 })
-.ConfigurePrimaryHttpMessageHandler(() => httpClientHandler);
+.ConfigurePrimaryHttpMessageHandler(CreateHttpClientHandler);
 
 builder.Services.AddHttpClient<SegmentEffortService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration.GetSection("AppSettings")["BaseAddress"]);
 })
-.ConfigurePrimaryHttpMessageHandler(() => httpClientHandler);
+.ConfigurePrimaryHttpMessageHandler(CreateHttpClientHandler);
 
 builder.Services.AddHttpClient<StatsService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration.GetSection("AppSettings")["BaseAddress"]);
 })
-.ConfigurePrimaryHttpMessageHandler(() => httpClientHandler);
+.ConfigurePrimaryHttpMessageHandler(CreateHttpClientHandler);
 builder.Services.AddScoped<HeatmapService>();
 builder.Services.AddScoped<DataRetrievalService>();
 builder.Services.AddScoped<PlottingHelperService>();
 builder.Services.AddScoped<ISavingService, SavingService>();
+builder.Services.AddSingleton<ActivityRetrievalJobService>();
+builder.Services.AddSingleton<IActivityRetrievalJobService>(services => services.GetRequiredService<ActivityRetrievalJobService>());
+builder.Services.AddHostedService(services => services.GetRequiredService<ActivityRetrievalJobService>());
 builder.Services.AddHttpClient<IAuthService, AuthService>();
 builder.Services.AddHttpClient<IStravaService, StravaService>();
 

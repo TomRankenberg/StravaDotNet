@@ -3,39 +3,70 @@ using Data.BusinessLogic;
 using Data.Models;
 using Data.Models.Strava;
 using Microsoft.AspNetCore.Mvc;
+using StravaDotNet.Components.Services;
 
 namespace StravaDotNet.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     public class StravaController(IStravaUserRepo userRepo, IUnitOfWork unitOfWork, IConfiguration configuration,
-        IAuthService authService, IStravaService stravaService, ISavingService savingService) : ControllerBase
+        IAuthService authService, IStravaService stravaService,
+        IActivityRetrievalJobService retrievalJobService) : ControllerBase
     {
         private string? Token { get; set; }
 
         [HttpGet]
         [Route("GetActivitiesAsync")]
-        public async Task<IActionResult> GetActivitiesAsync()
+        public async Task<IActionResult> GetActivitiesAsync(
+            [FromQuery] bool retrieveAll = false,
+            [FromQuery] DateOnly? from = null,
+            [FromQuery] DateOnly? to = null)
         {
-            if (Token == null)
+            if (from.HasValue != to.HasValue)
             {
-                IStravaUser stravaUser = await userRepo.GetUserByIdAsync(1);
-                Token = stravaUser.AccessToken;
+                return BadRequest("Both from and to dates are required for a date-range retrieval.");
             }
-            DateTime latestActivityTime = await unitOfWork.Activities.GetLatestActivityTimeAsync()
-                ?? new DateTime(2015, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-            long after = new DateTimeOffset(latestActivityTime).ToUnixTimeSeconds();
-            string? activitiesJson = await stravaService.RetrieveActivities(Token, after);
-
-            if (activitiesJson != null )
+            if (from.HasValue && from.Value > to!.Value)
             {
-                await savingService.SaveActivities(activitiesJson, Token);
-                return Ok(activitiesJson);
+                return BadRequest("The from date must be on or before the to date.");
+            }
+
+            IStravaUser? stravaUser = await userRepo.GetUserByIdAsync(1);
+            if (stravaUser == null || string.IsNullOrWhiteSpace(stravaUser.AccessToken))
+            {
+                return Unauthorized("A valid Strava access token is required.");
+            }
+            Token = stravaUser.AccessToken;
+
+            long after;
+            long? before = null;
+            if (from.HasValue && to.HasValue)
+            {
+                DateTime fromUtc = from.Value.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+                DateTime toExclusiveUtc = to.Value.AddDays(1).ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+                after = new DateTimeOffset(fromUtc).ToUnixTimeSeconds() - 1;
+                before = new DateTimeOffset(toExclusiveUtc).ToUnixTimeSeconds();
             }
             else
             {
-                return BadRequest();
+                DateTime activityRangeStart = new DateTime(2015, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+                DateTime latestActivityTime = retrieveAll
+                    ? activityRangeStart
+                    : await unitOfWork.Activities.GetLatestActivityTimeAsync() ?? activityRangeStart;
+                after = new DateTimeOffset(latestActivityTime).ToUnixTimeSeconds();
             }
+
+            Guid jobId = retrievalJobService.Enqueue(stravaUser.AccessToken, after, before);
+            return AcceptedAtAction(nameof(GetActivityRetrievalJobStatus), new { jobId }, new { jobId });
+        }
+
+        [HttpGet]
+        [Route("GetActivityRetrievalJobStatus/{jobId:guid}")]
+        public IActionResult GetActivityRetrievalJobStatus(Guid jobId)
+        {
+            return retrievalJobService.TryGetStatus(jobId, out ActivityRetrievalJobStatus status)
+                ? Ok(status)
+                : NotFound();
         }
 
         [HttpGet]
