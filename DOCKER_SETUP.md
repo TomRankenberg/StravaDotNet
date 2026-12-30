@@ -26,6 +26,12 @@ This will:
 
 The app connects to PostgreSQL using the Docker Compose service name. The example database name and user are intended for local development; choose a strong password and do not expose PostgreSQL's port publicly.
 
+### Debug from Visual Studio
+
+Open `StravaDotNet.sln`, select the **docker-compose** startup target, and press F5. Visual Studio starts `strava-app` with the debugger attached and starts `postgres` and `caddy` without debuggers; the database health check gates app startup. The Compose app runs in the Development environment so framework static web assets (including MudBlazor) are served from the debug output. The browser opens `http://localhost:7080` directly, so local Caddy certificate trust is not required for debugging. Caddy is also available at `https://localhost:7444` after the app starts, but its development certificate may need to be trusted by your browser. PostgreSQL data remains in the `postgres-data` volume.
+
+The Compose profile still requires the root `.env` file and its configured Strava/Auth0 settings. To debug only the app against the Compose database, use this Compose target rather than the app's standalone **Container (Dockerfile)** profile; `Host=postgres` is resolvable only on the Compose network.
+
 ### 2. Access Your App
 
 - **Frontend**: https://localhost:7444 (through Caddy)
