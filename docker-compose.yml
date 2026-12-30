@@ -15,6 +15,23 @@ services:
     depends_on:
       - strava-app
 
+  postgres:
+    image: postgres:17-alpine
+    container_name: strava-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-strava}
+      POSTGRES_USER: ${POSTGRES_USER:-strava}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-strava}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - strava-network
+
   strava-app:
     build:
       context: .
@@ -22,17 +39,21 @@ services:
     container_name: strava-app
     ports:
       - "7080:8080"
-      - "7081:8081"
     environment:
-      - ASPNETCORE_URLS=http://+:8080;https://+:8081
-      - ASPNETCORE_Kestrel__Certificates__Default__Path=/app/certificate.pfx
-      - ASPNETCORE_Kestrel__Certificates__Default__Password=${CERT_PASSWORD}
+      - ASPNETCORE_URLS=http://+:8080
+      - AppSettings__BaseAddress=http://strava-app:8080
+      - AppSettings__PublicBaseAddress=https://localhost:7444
+      - StravaUser__ClientId=${STRAVA_CLIENT_ID:?Set STRAVA_CLIENT_ID in .env}
+      - StravaUser__Secret=${STRAVA_CLIENT_SECRET:?Set STRAVA_CLIENT_SECRET in .env}
+      - Auth0__Domain=${Auth0__Domain:-}
+      - Auth0__ClientId=${Auth0__ClientId:-}
+      - Auth0__ClientSecret=${Auth0__ClientSecret:-}
+      - DBSettings__ConnectionString=Host=postgres;Port=5432;Database=${POSTGRES_DB:-strava};Username=${POSTGRES_USER:-strava};Password=${POSTGRES_PASSWORD:-strava}
     networks:
       - strava-network
-    volumes:
-      - ${USERPROFILE}\AppData\Roaming\Microsoft\UserSecrets:/app/secrets:ro
-    env_file:
-      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 networks:
   strava-network:
@@ -41,3 +62,4 @@ networks:
 volumes:
   caddy-data:
   caddy-config:
+  postgres-data:

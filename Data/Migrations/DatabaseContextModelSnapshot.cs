@@ -121,7 +121,7 @@ namespace Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool?>("Commute")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
@@ -130,7 +130,7 @@ namespace Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<bool?>("DeviceWatts")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<float?>("Distance")
                         .HasColumnType("REAL");
@@ -156,13 +156,13 @@ namespace Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<bool?>("Flagged")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("GearId")
                         .HasColumnType("TEXT");
 
                     b.Property<bool?>("HasKudoed")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<float?>("Kilojoules")
                         .HasColumnType("REAL");
@@ -171,7 +171,7 @@ namespace Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool?>("Manual")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("MapId")
                         .HasColumnType("TEXT");
@@ -216,7 +216,7 @@ namespace Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool?>("Trainer")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -232,7 +232,7 @@ namespace Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool?>("_Private")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 
@@ -263,7 +263,7 @@ namespace Data.Migrations
                         .HasColumnType("REAL");
 
                     b.Property<bool?>("DeviceWatts")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<float?>("Distance")
                         .HasColumnType("REAL");
@@ -275,10 +275,10 @@ namespace Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool?>("Hidden")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<bool?>("IsKom")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<int?>("KomRank")
                         .HasColumnType("INTEGER");
@@ -749,7 +749,7 @@ namespace Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<bool?>("_Private")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 
@@ -793,7 +793,7 @@ namespace Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool?>("IsKom")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("boolean");
 
                     b.Property<DateTime?>("StartDate")
                         .HasColumnType("TEXT");

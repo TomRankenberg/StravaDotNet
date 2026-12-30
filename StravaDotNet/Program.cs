@@ -98,6 +98,12 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var database = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+    database.Database.Migrate();
+}
+
 app.UseForwardedHeaders();
 
 // Configure the HTTP request pipeline.

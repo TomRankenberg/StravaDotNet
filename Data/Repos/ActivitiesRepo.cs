@@ -69,7 +69,7 @@ namespace Data.Repos
         {
             DetailedActivity? latestActivity = await context.Activities
                 .OrderByDescending(a => a.StartDate)
-                .FirstAsync();
+                .FirstOrDefaultAsync();
             return latestActivity?.StartDate;
         }
     }
