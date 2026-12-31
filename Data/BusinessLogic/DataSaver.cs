@@ -66,6 +66,21 @@ namespace Data.BusinessLogic
 
         public async Task SaveStreams(StreamSet streamSet, long? activityId)
         {
+            if (streamSet.Altitude == null
+                && streamSet.Distance == null
+                && streamSet.Latlng == null
+                && streamSet.Time == null
+                && streamSet.VelocitySmooth == null
+                && streamSet.Heartrate == null
+                && streamSet.Cadence == null
+                && streamSet.Watts == null
+                && streamSet.Temp == null
+                && streamSet.Moving == null
+                && streamSet.GradeSmooth == null)
+            {
+                return;
+            }
+
             StreamSet streamSetCopy = JsonSerializer.Deserialize<StreamSet>(JsonSerializer.Serialize(streamSet))
                 ?? throw new JsonException("Failed to clone the stream set.");
 
@@ -83,6 +98,10 @@ namespace Data.BusinessLogic
             streamSetCopy.Temp = null;
 
             await unitOfWork.StreamSets.AddStreamSetAsync(streamSetCopy);
+            if (streamSetCopy.StreamSetId <= 0)
+            {
+                throw new InvalidOperationException("Saving the stream set did not generate a valid StreamSetId.");
+            }
 
             if (streamSet.Altitude != null)
             {
