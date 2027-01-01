@@ -16,42 +16,31 @@ namespace StravaDotNet.Components.Services
             string afterString = $"&after={after}";
             string beforeString = before.HasValue ? $"&before={before.Value}" : string.Empty;
 
-            string activitiesToGet = "&per_page=50";
+            const int pageSize = 50;
+            string activitiesToGet = $"&per_page={pageSize}";
             int page = 1;
             string path = "https://www.strava.com/api/v3/athlete/activities/";
-            string url = path + tokenString + activitiesToGet + $"&page={page}" + afterString + beforeString;
+            List<DetailedActivity> activities = [];
+            List<DetailedActivity> pageActivities;
 
-            using HttpResponseMessage firstResponse = await GetWithRateLimitRetryAsync(url);
-            if (!firstResponse.IsSuccessStatusCode)
+            do
             {
-                return null;
-            }
-
-            string data = await firstResponse.Content.ReadAsStringAsync();
-            List<DetailedActivity>? activities = JsonSerializer.Deserialize<List<DetailedActivity>>(data);
-            progress?.Report(activities?.Count ?? 0);
-
-            while (activities != null && activities.Count == 50)
-            {
-                page++;
-                url = path + tokenString + activitiesToGet + $"&page={page}" + afterString + beforeString;
-
+                string url = path + tokenString + activitiesToGet + $"&page={page}" + afterString + beforeString;
                 using HttpResponseMessage response = await GetWithRateLimitRetryAsync(url);
                 if (!response.IsSuccessStatusCode)
                 {
-                    break;
+                    return null;
                 }
 
-                data = await response.Content.ReadAsStringAsync();
-                List<DetailedActivity>? extraActivities = JsonSerializer.Deserialize<List<DetailedActivity>>(data);
-                if (extraActivities == null)
-                {
-                    break;
-                }
+                string data = await response.Content.ReadAsStringAsync();
+                pageActivities = JsonSerializer.Deserialize<List<DetailedActivity>>(data)
+                    ?? throw new JsonException("Strava returned an invalid activity page.");
 
-                activities.AddRange(extraActivities);
+                activities.AddRange(pageActivities);
                 progress?.Report(activities.Count);
+                page++;
             }
+            while (pageActivities.Count == pageSize);
 
             return JsonSerializer.Serialize(activities);
         }
