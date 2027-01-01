@@ -59,6 +59,12 @@ public sealed class ActivityRetrievalJobService(
                 UpdateStatus(request.JobId, "Failed", "Application stopped before retrieval completed", 0, null, "The application stopped while the job was running.");
                 throw;
             }
+            catch (StravaRateLimitException exception)
+            {
+                string safeError = "Strava rate limit reached. Retry after " + exception.RetryAfterUtc.ToString("O") + ".";
+                logger.LogWarning("Activity retrieval job {JobId} is rate limited until {RetryAfterUtc}", request.JobId, exception.RetryAfterUtc);
+                UpdateStatus(request.JobId, "RateLimited", "Waiting for Strava rate limit reset", 0, null, safeError);
+            }
             catch (Exception exception)
             {
                 string safeError = exception.Message.Replace(request.Token, "[redacted]", StringComparison.Ordinal);

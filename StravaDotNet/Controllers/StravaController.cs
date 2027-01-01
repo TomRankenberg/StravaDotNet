@@ -80,20 +80,30 @@ namespace StravaDotNet.Controllers
             {
                 if (!activityIdsFromStreams.Contains(activityId))
                 {
-                    IStreamSet? streamResult = await stravaService.GetStreamsForActivity(activityId, Token);
-                    if (streamResult != null)
+                    try
                     {
-                        try
+                        IStreamSet? streamResult = await stravaService.GetStreamsForActivity(activityId, Token);
+                        if (streamResult != null)
                         {
                             await dataSaver.SaveStreams((StreamSet)streamResult, activityId);
                         }
-                        catch (Exception e)
+                        else
                         {
-                            Console.WriteLine(e.Message);
+                            return BadRequest($"Failed to retrieve streams for activity ID: {activityId}");
                         }
                     }
-                    else
+                    catch (StravaRateLimitException exception)
                     {
+                        Response.Headers.RetryAfter = Math.Max(0, (int)Math.Ceiling(exception.RetryAfter.TotalSeconds)).ToString();
+                        return StatusCode(StatusCodes.Status429TooManyRequests, new
+                        {
+                            error = "Strava rate limit reached.",
+                            retryAfterUtc = exception.RetryAfterUtc
+                        });
+                    }
+                    catch (Exception e)
+                    {
+                        Console.WriteLine(e.Message);
                         return BadRequest($"Failed to retrieve streams for activity ID: {activityId}");
                     }
                 }
