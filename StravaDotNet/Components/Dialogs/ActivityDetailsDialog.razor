@@ -4,8 +4,15 @@
 @inject IJSRuntime JSRuntime
 <MudDialog>
     <DialogContent>
-        <p><b>Type:</b> @HeatmapInput?.Input.First()?.ActivityType</p>
-        <div id="map" style="height: 500px; width: 500px; margin-bottom: 16px;"></div>
+        @if (!string.IsNullOrEmpty(HeatmapInput?.Input.FirstOrDefault()?.EncodedPolyline))
+        {
+            <p><b>Type:</b> @HeatmapInput.Input[0].ActivityType</p>
+            <div id="map" style="height: 500px; width: 500px; margin-bottom: 16px;"></div>
+        }
+        else
+        {
+            <p>No map data is available for this activity.</p>
+        }
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="Close" Color="Color.Primary">Close</MudButton>
@@ -16,7 +23,7 @@
     [CascadingParameter] private IMudDialogInstance? MudDialog { get; set; }
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender && !string.IsNullOrEmpty(HeatmapInput?.Input.First()?.EncodedPolyline))
+        if (firstRender && !string.IsNullOrEmpty(HeatmapInput?.Input.FirstOrDefault()?.EncodedPolyline))
         {
             string heatMapDataString = JsonSerializer.Serialize(HeatmapInput);
             try

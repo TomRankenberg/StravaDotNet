@@ -23,12 +23,12 @@
             {
             <div class="day-cell" style="flex: 1 0 14.2857%; padding: 4px;">
                 <MudCard Class="activity-card pa-2"
-                         Style="@($"{GetCardStyle(day.Activities)} cursor: pointer;")"
-                        @onclick="() => ShowActivityDetails(day.Activities.FirstOrDefault())">
+                         Style="@GetCardStyle(day.Activities)">
                     <span>@day.Date.ToString("dd-MM-y")</span>
                     @foreach (var activity in day.Activities)
                     {
-                        <MudChip T="string" Style="@GetChipStyle(activity.Type)" Variant="Variant.Filled" Class="mt-1">
+                        <MudChip T="string" Style="@($"{GetChipStyle(activity.Type)} cursor: pointer;")" Variant="Variant.Filled" Class="mt-1"
+                                 OnClick="() => ShowActivityDetails(activity)">
                             @($"{activity.Distance} {activity.Type.ToLower()}")
                         </MudChip>
                     }
